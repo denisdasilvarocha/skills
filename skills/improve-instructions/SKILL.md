@@ -27,7 +27,8 @@ Infer goal, audience of the output, and output format from the request and the p
 - **Single source of truth.** State each meaning in one place; a duplicate costs tokens, inflates the meaning's weight, and drifts. One term per concept.
 - **Environment.** When the reader can look things up, cut what one lookup finds: scripts in `package.json`, config, directory layout, `--help`. Keep what looking cannot find: the unwritten convention, the reason behind a choice, the gotcha.
 - **Leading words.** Assume every text carries restatements one word retires: hunt for a behavior spelled out at length or at several sites and collapse it into one existing word the model already knows (`tight`, `relentless`, `tracer bullet`), then repeat the word, never the definition. Prefer a word that turns a fuzzy condition into a checkable state, and the word the user's prompts, docs, and code already use, so the model links them. Coin a term only when no existing word fits, and define it once. A word too weak to beat the model's default (`be thorough`) changes nothing: pick a stronger one.
-- **Direct.** Name the wanted action and ask explicitly for anything beyond the literal task.
+- **Action first.** Active voice, imperative verb up front; only a gating condition may precede it. Ask explicitly for anything beyond the literal task.
+- **Terse.** Fewest words per instruction: fragments over sentences, bullets over paragraphs, no filler. Keep every word that carries a condition, negation, scope, or exact value. Use full sentences where a fragment is ambiguous or the output should be prose.
 - **Positive.** State the target behavior; a prohibition makes the banned behavior more available. Keep one only as a hard guardrail with no positive phrasing, paired with the target.
 - **Reason only where it steers.** Keep or add a short reason when it tells the model how to handle cases the rule does not name. Drop reasons that only justify.
 - **Calm.** Remove capitals and `CRITICAL`/`MUST`/`ALWAYS` stacking; current models over-apply shouted rules. Keep emphasis only on a safety rule or one the text shows is being ignored.
@@ -60,11 +61,14 @@ After:  Fix the bug once the test goes red on it.
 Before: Tests run with `pnpm test`, lint with `pnpm lint`. Never edit `src/gen/`, it is generated.
 After:  Never edit `src/gen/`: the build regenerates it.
 
-Before: It is very important that you always make sure to run the tests before you consider the work finished, because this helps catch regressions.
+Before: It is very important that the tests are always run before the work is considered finished, because this helps catch regressions.
 After:  Run `npm test` before finishing.
+
+Before: When a schema change is needed, existing migrations should not be modified; a new migration should be created instead.
+After:  Schema change: add a new migration, never edit existing ones.
 ```
 
-Final check: would a colleague with no context on the task follow the prompt correctly?
+Final check: cut every word whose removal leaves behavior unchanged. Would a colleague with no context on the task still follow the prompt correctly?
 
 ## Report
 
