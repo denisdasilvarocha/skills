@@ -1,5 +1,5 @@
 import assert from "node:assert/strict"
-import { readFile } from "node:fs/promises"
+import { readdir, readFile } from "node:fs/promises"
 import path from "node:path"
 import { test } from "node:test"
 import matter from "gray-matter"
@@ -9,10 +9,21 @@ import { readSkills } from "../src/skills.ts"
 
 const root = path.resolve(import.meta.dirname, "..")
 
-test("loads the hello skill", async () => {
-  const skill = (await readSkills(root)).find(({ id }) => id === "hello")
-  assert.equal(skill?.autoinvoke, true)
-  assert.ok(skill?.content)
+test("loads every skill directory under its own name", async () => {
+  const entries = await readdir(path.join(root, "skills"), { withFileTypes: true })
+  const directories = entries.filter((entry) => entry.isDirectory()).map(({ name }) => name)
+  const skills = await readSkills(root)
+  assert.deepEqual(skills.map(({ id }) => id).sort(), directories.sort())
+  for (const { id, name, content } of skills) {
+    assert.equal(name, id)
+    assert.ok(content)
+  }
+})
+
+test("disable-model-invocation turns off autoinvoke", async () => {
+  const skills = await readSkills(root)
+  assert.equal(skills.find(({ id }) => id === "create-commit")?.autoinvoke, true)
+  assert.equal(skills.find(({ id }) => id === "review")?.autoinvoke, false)
 })
 
 test("both harnesses define the same MCP servers", async () => {

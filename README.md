@@ -55,7 +55,7 @@ Then add the absolute path to `plugins` in `~/.config/opencode/opencode.json`, o
 
 | Component | Example | Claude Code | OpenCode |
 | --- | --- | --- | --- |
-| Skill | [`skills/hello/SKILL.md`](skills/hello/SKILL.md) | `/dreams-agents-plugin:hello` | `hello` |
+| Skill | [`skills/create-commit/SKILL.md`](skills/create-commit/SKILL.md) | `/dreams-agents-plugin:create-commit` | `create-commit` |
 | Agent | [`agents/scout.md`](agents/scout.md) | `dreams-agents-plugin:scout` | `scout` |
 | Agent | [`agents/researcher.md`](agents/researcher.md) | `dreams-agents-plugin:researcher` | `researcher` |
 | MCP servers | [`context7`, `exa`, `github`, `icloud`](#mcp-servers) | [`plugin.json`](.claude-plugin/plugin.json) | [`src/mcp-servers.ts`](src/mcp-servers.ts) |

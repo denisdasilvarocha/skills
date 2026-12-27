@@ -1,7 +1,7 @@
 {
   "name": "dreams-agents-plugin",
   "version": "0.1.0",
-  "description": "Example skill and agent",
+  "description": "Skills, agents and MCP servers for Claude Code and OpenCode",
   "author": {
     "name": "dreams-agents-plugin"
   },
