@@ -1,0 +1,44 @@
+# dreams-agents-plugin
+
+One plugin for two harnesses, Claude Code and OpenCode v2. Most mistakes here come from changing one side only.
+
+## Commands
+
+- Check every change: `vp run typecheck`, `vp run test`, `vp run validate`. `npm run` works too. There is no CI, linter or formatter.
+- `validate` needs the `claude` CLI. Missing icon and privacy URL notices are expected; only the final result counts.
+- One test: `node --test --test-name-pattern="same MCP servers" test/loaders.test.ts`
+- Try it in Claude Code: `claude --plugin-dir .`
+- Check one skill: `python3 skills/create-skill/scripts/quick_validate.py skills/<name>` (needs PyYAML). It rejects unknown frontmatter keys; the tests do not.
+
+## How each harness loads files
+
+- Claude Code reads `skills/`, `agents/`, `.claude-plugin/plugin.json` and `hooks/hooks.json` directly. It never runs `src/`.
+- OpenCode runs `src/index.ts`, which registers everything through the plugin API. It ignores `plugin.json` and `hooks/`.
+- `instructions/delegation.md` is injected into every main agent: by the `SessionStart` hook in Claude Code, by `src/index.ts` in OpenCode.
+
+## Keep in sync
+
+- **MCP servers**: `.claude-plugin/plugin.json` and `src/mcp-servers.ts`. Tests compare names only, so check URLs, args and headers yourself. Do not add a root `.mcp.json`: Claude Code would also load it as this repo's project config.
+- **Agent access**: `tools` applies only to Claude Code, `permissions` only to OpenCode. An agent with only one is unrestricted in the other. Put the `*` deny first in `permissions`, then the allows.
+- **MCP tool names in agents**: `mcp__plugin_dreams-agents-plugin_<server>__<tool>` in `tools`, `<server>_<tool>` in `permissions`.
+- **Agent models**: `model` and `effort` for Claude Code, `opencode-model` (`provider/model#effort`) for OpenCode. Tests pin the values for `scout` and `researcher`.
+- **New agents**: the read-only tests cover only `scout` and `researcher`. Add a new read-only agent to that list in `test/loaders.test.ts`.
+- **README**: update its skill count and tables when you add, remove or change a skill, agent or MCP server.
+
+## Skills
+
+- Create new skills under `skills/`.
+- Before you create, edit, condense or review a skill, load `create-skill` (`skills/create-skill/SKILL.md`) and follow it. Use it as the only guide, not other skills as examples.
+- Standalone: everything a skill needs lives in its own folder, with no references to other skills.
+- Harness-agnostic: describe the action instead of naming a harness's tool, command, path or feature.
+- `name` must equal the directory name. `disable-model-invocation: true` makes a skill manual-only in both harnesses.
+
+## Code
+
+- Node runs the TypeScript directly, with no build step. Use `.ts` import extensions, `import type`, and no enums, namespaces or parameter properties.
+- Packages imported by `src/` belong in `dependencies`: OpenCode loads the source, and local installs use `npm ci --omit=dev`.
+- Keep `package-lock.json`: Claude Code installs dependencies only with an npm or Bun lockfile.
+
+## Release
+
+Set the same `version` in `.claude-plugin/plugin.json`, `package.json` and `package-lock.json`, then commit as `chore: release X.Y.Z`. Claude Code users get updates only when the version changes.
