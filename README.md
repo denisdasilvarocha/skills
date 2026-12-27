@@ -25,9 +25,25 @@ opencode plugin add github:OWNER/dreams-agents-plugin#main
 | --- | --- | --- | --- |
 | Skill | [`skills/hello/SKILL.md`](skills/hello/SKILL.md) | `/dreams-agents-plugin:hello` | `hello` |
 | Agent | [`agents/reviewer.md`](agents/reviewer.md) | `dreams-agents-plugin:reviewer` | `reviewer` |
-| MCP servers | none yet | [`plugin.json`](.claude-plugin/plugin.json) | [`src/mcp-servers.ts`](src/mcp-servers.ts) |
+| MCP servers | [`context7`, `exa`, `github`, `icloud`](#mcp-servers) | [`plugin.json`](.claude-plugin/plugin.json) | [`src/mcp-servers.ts`](src/mcp-servers.ts) |
 
 Claude Code reads these files directly. OpenCode has no marketplace format, so [`src/index.ts`](src/index.ts) registers the skills and agents through its plugin API, along with its own MCP server list.
+
+## MCP servers
+
+| Server | Transport | Setup |
+| --- | --- | --- |
+| [`context7`](https://context7.com/docs/howto/oauth) | Remote | Sign in with OAuth |
+| [`exa`](https://exa.ai/docs/get-started/exa-mcp) | Remote | Sign in with OAuth |
+| [`github`](https://github.com/github/github-mcp-server) | Remote | Set `GITHUB_PERSONAL_ACCESS_TOKEN` to a [personal access token](https://github.com/settings/personal-access-tokens/new) |
+| `icloud` | Local | Put `icloud-headless-mcp` on `PATH`, then run its `app-password` and `login` commands |
+
+To sign in, run `/mcp` in Claude Code or `/mcps` in OpenCode and select the server.
+
+GitHub's hosted server accepts OAuth only from clients with their own registered GitHub app, so it uses a token here.
+
+> [!WARNING]
+> `icloud` runs with `--access write`: agents can change your mail, calendar, contacts, notes, reminders and files. Use `--access read` in both files to prevent that.
 
 ## Add your own
 
