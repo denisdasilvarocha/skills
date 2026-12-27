@@ -1,0 +1,9 @@
+{
+  "name": "dreams-agents-plugin",
+  "version": "0.1.0",
+  "description": "Example skill and agent",
+  "author": {
+    "name": "dreams-agents-plugin"
+  },
+  "mcpServers": {}
+}

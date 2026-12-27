@@ -1,0 +1,105 @@
+# dreams-agents-plugin
+
+One repository, two harnesses: a Claude Code marketplace and plugin that is also an OpenCode v2 plugin. Both load the same skill and agent files.
+
+## Install
+
+Replace `OWNER` with the GitHub owner of this repository.
+
+**Claude Code**
+
+```sh
+claude plugin marketplace add OWNER/dreams-agents-plugin
+claude plugin install dreams-agents-plugin@dreams-agents-plugin
+```
+
+**OpenCode v2**
+
+```sh
+opencode plugin add github:OWNER/dreams-agents-plugin#main
+```
+
+## What's inside
+
+| Component | Example | Claude Code | OpenCode |
+| --- | --- | --- | --- |
+| Skill | [`skills/hello/SKILL.md`](skills/hello/SKILL.md) | `/dreams-agents-plugin:hello` | `hello` |
+| Agent | [`agents/reviewer.md`](agents/reviewer.md) | `dreams-agents-plugin:reviewer` | `reviewer` |
+| MCP servers | none yet | [`plugin.json`](.claude-plugin/plugin.json) | [`src/mcp-servers.ts`](src/mcp-servers.ts) |
+
+Claude Code reads these files directly. OpenCode has no marketplace format, so [`src/index.ts`](src/index.ts) registers the skills and agents through its plugin API, along with its own MCP server list.
+
+## Add your own
+
+**Skill**: create `skills/<name>/SKILL.md` with `name` and `description`.
+
+**Agent**: create `agents/<name>.md`. Restrict it for each harness separately:
+
+```yaml
+---
+name: reviewer
+description: Reviews code changes for bugs and missing tests.
+tools: Read, Grep, Glob # Claude Code
+permissions: # OpenCode
+  - action: edit
+    resource: "*"
+    effect: deny
+---
+```
+
+> [!WARNING]
+> OpenCode ignores `tools`, and Claude Code ignores `permissions`. An agent with only one of them is unrestricted in the other harness.
+
+**MCP server**: define it once per harness, under the same name. `vp run test` fails if the names differ.
+
+Claude Code, in [`.claude-plugin/plugin.json`](.claude-plugin/plugin.json) ([docs](https://code.claude.com/docs/en/mcp)):
+
+```json
+{
+  "mcpServers": {
+    "local": { "command": "npx", "args": ["-y", "example-mcp-server"] },
+    "remote": { "type": "http", "url": "https://example.com/mcp" }
+  }
+}
+```
+
+OpenCode, in [`src/mcp-servers.ts`](src/mcp-servers.ts) ([docs](https://opencode.ai/docs/mcp-servers/)):
+
+```ts
+export const mcpServers: Record<string, Mcp.ServerConfig> = {
+  local: { type: "local", command: ["npx", "-y", "example-mcp-server"] },
+  remote: { type: "remote", url: "https://example.com/mcp" },
+}
+```
+
+Claude Code servers belong in `plugin.json` and not in a root `.mcp.json`, which Claude Code would also load as project config whenever this repository is open.
+
+## Development
+
+Requires Node.js 22.18 or later and [Vite+](https://viteplus.dev).
+
+```sh
+vp install
+vp run typecheck
+vp run test
+vp run validate
+```
+
+Keep `package-lock.json` committed: Claude Code installs the plugin's dependencies only with an npm or Bun lockfile.
+
+Try local changes in Claude Code:
+
+```sh
+claude --plugin-dir .
+```
+
+Or in OpenCode, from any project's `opencode.json`:
+
+```json
+{
+  "$schema": "https://opencode.ai/config.json",
+  "plugins": ["/absolute/path/to/dreams-agents-plugin"]
+}
+```
+
+To release, raise `version` in both `.claude-plugin/plugin.json` and `package.json`. Claude Code users get updates only when it changes.
