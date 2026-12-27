@@ -4,20 +4,52 @@ One repository, two harnesses: a Claude Code marketplace and plugin that is also
 
 ## Install
 
-Replace `OWNER` with the GitHub owner of this repository.
+### From GitHub
 
 **Claude Code**
 
 ```sh
-claude plugin marketplace add OWNER/dreams-agents-plugin
+claude plugin marketplace add denisdasilvarocha/dreams-agents-plugin
 claude plugin install dreams-agents-plugin@dreams-agents-plugin
 ```
 
 **OpenCode v2**
 
 ```sh
-opencode plugin add github:OWNER/dreams-agents-plugin#main
+opencode plugin add github:denisdasilvarocha/dreams-agents-plugin#main
 ```
+
+### From a local clone
+
+Run these commands from the root of the clone. Both harnesses read the files in place, so keep the directory.
+
+**Claude Code** ([docs](https://code.claude.com/docs/en/discover-plugins))
+
+```sh
+claude plugin marketplace add ./
+claude plugin install dreams-agents-plugin@dreams-agents-plugin
+```
+
+After an edit, run `/reload-plugins` or start a new session.
+
+**OpenCode v2** ([docs](https://opencode.ai/docs/plugins))
+
+`opencode plugin add` accepts only npm and Git packages. Install the dependencies, which OpenCode does not do for local plugins:
+
+```sh
+npm ci --omit=dev
+```
+
+Then add the absolute path to `plugins` in `~/.config/opencode/opencode.json`, or in a project's `opencode.json` to load it only there:
+
+```json
+{
+  "$schema": "https://opencode.ai/config.json",
+  "plugins": ["/absolute/path/to/dreams-agents-plugin"]
+}
+```
+
+`opencode plugin list` shows it with version `local`.
 
 ## What's inside
 
@@ -142,19 +174,12 @@ vp run validate
 
 Keep `package-lock.json` committed: Claude Code installs the plugin's dependencies only with an npm or Bun lockfile.
 
-Try local changes in Claude Code:
+Try local changes in Claude Code for one session, without installing:
 
 ```sh
 claude --plugin-dir .
 ```
 
-Or in OpenCode, from any project's `opencode.json`:
-
-```json
-{
-  "$schema": "https://opencode.ai/config.json",
-  "plugins": ["/absolute/path/to/dreams-agents-plugin"]
-}
-```
+For OpenCode, see [From a local clone](#from-a-local-clone).
 
 To release, raise `version` in both `.claude-plugin/plugin.json` and `package.json`. Claude Code users get updates only when it changes.
