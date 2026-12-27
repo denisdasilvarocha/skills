@@ -13,7 +13,7 @@ Produce a prompt that a capable model with no other context follows correctly, i
 1. Inventory every behavior, constraint, trigger, exact value (command, path, number, name), and permission boundary in the original.
 2. Resolve contradictions, vague rules, and gaps to the most likely intent.
 3. Rewrite by the rules below. Keep the original's language and format (XML stays XML, Markdown stays Markdown).
-4. Check each inventory item against the rewrite; restore any that is missing unless a rule below cut it.
+4. Check each inventory item against the rewrite; restore any that is missing unless it was a no-op, one lookup away, or stale.
 5. Text from a file: edit the file in place. Pasted text: return it in a code block.
 6. Report.
 
@@ -23,19 +23,19 @@ Infer goal, audience of the output, and output format from the request and the p
 
 ## Rules
 
-- **No-ops.** Keep a sentence only if it changes behavior versus the model's default. When it fails, delete the whole sentence instead of trimming its words. No preamble, hedging, politeness, recaps, generic advice.
+- **No-ops.** Keep a sentence only if it changes behavior versus the model's default. Delete a failing sentence whole; tighten a passing one. No preamble, hedging, politeness, recaps, generic advice.
 - **Single source of truth.** State each meaning in one place; a duplicate costs tokens, inflates the meaning's weight, and drifts. One term per concept.
 - **Environment.** When the reader can look things up, cut what one lookup finds: scripts in `package.json`, config, directory layout, `--help`. Keep what looking cannot find: the unwritten convention, the reason behind a choice, the gotcha.
 - **Leading words.** Assume every text carries restatements one word retires: hunt for a behavior spelled out at length or at several sites and collapse it into one existing word the model already knows (`tight`, `relentless`, `tracer bullet`), then repeat the word, never the definition. Prefer a word that turns a fuzzy condition into a checkable state, and the word the user's prompts, docs, and code already use, so the model links them. Coin a term only when no existing word fits, and define it once. A word too weak to beat the model's default (`be thorough`) changes nothing: pick a stronger one.
 - **Action first.** Active voice, imperative verb up front; only a gating condition may precede it. Ask explicitly for anything beyond the literal task.
-- **Terse.** Fewest words per instruction: fragments over sentences, bullets over paragraphs, no filler. Keep every word that carries a condition, negation, scope, or exact value. Use full sentences where a fragment is ambiguous or the output should be prose.
+- **Terse.** Fewest words per instruction: fragments over sentences, bullets over paragraphs. Keep every word that carries a condition, negation, scope, or exact value. Full sentences where a fragment is ambiguous.
 - **Positive.** State the target behavior; a prohibition makes the banned behavior more available. Keep one only as a hard guardrail with no positive phrasing, paired with the target.
 - **Reason only where it steers.** Keep or add a short reason when it tells the model how to handle cases the rule does not name. Drop reasons that only justify.
 - **Calm.** Remove capitals and `CRITICAL`/`MUST`/`ALWAYS` stacking; current models over-apply shouted rules. Keep emphasis only on a safety rule or one the text shows is being ignored.
 - **Right altitude.** Give outcome and decision criteria, not a list of edge cases or vague ideals. Exact steps and absolutes only where deviation breaks something.
 - **Fewest examples.** Models copy examples closely. Keep those that pin down a format or style, cut near-duplicates, shorten each. Add one only where showing is clearer than describing.
 - **Structure.** When a prompt mixes instructions, context, examples, and input data, separate them with consistently named XML tags or headings. Long documents first, the question last.
-- **Mirror the output.** Write the prompt in the style wanted back: prose yields prose, Markdown yields Markdown.
+- **Mirror the output.** Write the prompt in the style wanted back, even over **Terse**: prose yields prose, Markdown yields Markdown.
 - **Role.** One sentence, only if it changes focus or tone.
 - **Relevant.** Cut lines that never bore on the task or have gone stale. No dates, versions, or other detail that goes stale unless the task needs it.
 
@@ -62,7 +62,7 @@ Before: Tests run with `pnpm test`, lint with `pnpm lint`. Never edit `src/gen/`
 After:  Never edit `src/gen/`: the build regenerates it.
 
 Before: It is very important that the tests are always run before the work is considered finished, because this helps catch regressions.
-After:  Run `npm test` before finishing.
+After:  Run the tests before finishing.
 
 Before: When a schema change is needed, existing migrations should not be modified; a new migration should be created instead.
 After:  Schema change: add a new migration, never edit existing ones.
