@@ -2,6 +2,7 @@ import assert from "node:assert/strict"
 import { readFile } from "node:fs/promises"
 import path from "node:path"
 import { test } from "node:test"
+import matter from "gray-matter"
 import { readAgents } from "../src/agents.ts"
 import { mcpServers } from "../src/mcp-servers.ts"
 import { readSkills } from "../src/skills.ts"
@@ -14,13 +15,43 @@ test("loads the hello skill", async () => {
   assert.ok(skill?.content)
 })
 
-test("reviewer agent cannot edit files or run commands", async () => {
-  const reviewer = (await readAgents(root)).find(({ name }) => name === "reviewer")
-  const denied = reviewer?.permissions.filter(({ effect }) => effect === "deny").map(({ action }) => action)
-  assert.deepEqual(denied, ["edit", "shell", "subagent"])
-})
-
 test("both harnesses define the same MCP servers", async () => {
   const manifest = JSON.parse(await readFile(path.join(root, ".claude-plugin/plugin.json"), "utf8"))
   assert.deepEqual(Object.keys(mcpServers).sort(), Object.keys(manifest.mcpServers).sort())
+})
+
+const writeTools = ["Edit", "Write", "NotebookEdit", "Bash", "PowerShell", "Agent"]
+
+for (const name of ["scout", "researcher"]) {
+  test(`${name} is read-only in both harnesses`, async () => {
+    const { data } = matter(await readFile(path.join(root, `agents/${name}.md`), "utf8"))
+    const tools: string[] = Array.isArray(data.tools) ? data.tools : data.tools.split(", ")
+    assert.ok(tools.length)
+    assert.deepEqual(tools.filter((tool) => writeTools.includes(tool)), [])
+
+    const agent = (await readAgents(root)).find((agent) => agent.name === name)
+    assert.deepEqual(agent?.permissions[0], { action: "*", resource: "*", effect: "deny" })
+    const allowed = agent.permissions.filter(({ effect }) => effect !== "deny").map(({ action }) => action)
+    assert.deepEqual(allowed.filter((action) => ["*", "edit", "shell", "execute", "subagent"].includes(action)), [])
+  })
+
+  test(`${name} runs on a fast model at low effort in both harnesses`, async () => {
+    const { data } = matter(await readFile(path.join(root, `agents/${name}.md`), "utf8"))
+    assert.equal(data.model, "haiku")
+    assert.equal(data.effort, "low")
+    assert.equal(data["opencode-model"], "opencode-go/deepseek-v4.1-flash#low")
+  })
+}
+
+test("researcher can use the same MCP tools in both harnesses", async () => {
+  const { data } = matter(await readFile(path.join(root, "agents/researcher.md"), "utf8"))
+  const servers = Object.keys(mcpServers)
+  const claude = data.tools
+    .filter((tool: string) => tool.startsWith("mcp__"))
+    .map((tool: string) => tool.replace("mcp__plugin_dreams-agents-plugin_", "").replace("__", "_"))
+  const opencode = data.permissions
+    .map(({ action }: { action: string }) => action)
+    .filter((action: string) => servers.some((server) => action.startsWith(`${server}_`)))
+  assert.ok(claude.length)
+  assert.deepEqual(opencode.sort(), claude.sort())
 })

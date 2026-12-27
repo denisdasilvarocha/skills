@@ -24,10 +24,44 @@ opencode plugin add github:OWNER/dreams-agents-plugin#main
 | Component | Example | Claude Code | OpenCode |
 | --- | --- | --- | --- |
 | Skill | [`skills/hello/SKILL.md`](skills/hello/SKILL.md) | `/dreams-agents-plugin:hello` | `hello` |
-| Agent | [`agents/reviewer.md`](agents/reviewer.md) | `dreams-agents-plugin:reviewer` | `reviewer` |
+| Agent | [`agents/scout.md`](agents/scout.md) | `dreams-agents-plugin:scout` | `scout` |
+| Agent | [`agents/researcher.md`](agents/researcher.md) | `dreams-agents-plugin:researcher` | `researcher` |
 | MCP servers | [`context7`, `exa`, `github`, `icloud`](#mcp-servers) | [`plugin.json`](.claude-plugin/plugin.json) | [`src/mcp-servers.ts`](src/mcp-servers.ts) |
 
 Claude Code reads these files directly. OpenCode has no marketplace format, so [`src/index.ts`](src/index.ts) registers the skills and agents through its plugin API, along with its own MCP server list.
+
+## Automatic delegation
+
+The main agent launches two read-only agents without being asked:
+
+| Agent | Finds | Sources | Claude Code | OpenCode |
+| --- | --- | --- | --- | --- |
+| [`scout`](agents/scout.md) | Files, code and project context | Read, grep, glob | `haiku`, low effort | `opencode-go/deepseek-v4.1-flash#low` |
+| [`researcher`](agents/researcher.md) | Docs, versions and current facts | Context7, Exa and GitHub, then built-in web search and fetch | `haiku`, low effort | `opencode-go/deepseek-v4.1-flash#low` |
+
+[`instructions/delegation.md`](instructions/delegation.md) tells it when to do so. Claude Code loads that file with a [`SessionStart` hook](hooks/hooks.json), OpenCode through [`src/index.ts`](src/index.ts).
+
+In OpenCode, set `agents.<name>.model` in `opencode.json` to use another model, for example without an OpenCode Go subscription.
+
+Claude Code asks before it uses web and MCP tools, and a plugin cannot grant them. To let `researcher` work without prompts, add this to `~/.claude/settings.json`. The rules apply to the whole session. The `github` rules cover only read tools:
+
+```json
+{
+  "permissions": {
+    "allow": [
+      "WebSearch",
+      "WebFetch",
+      "mcp__plugin_dreams-agents-plugin_context7__*",
+      "mcp__plugin_dreams-agents-plugin_exa__*",
+      "mcp__plugin_dreams-agents-plugin_github__get_*",
+      "mcp__plugin_dreams-agents-plugin_github__list_*",
+      "mcp__plugin_dreams-agents-plugin_github__search_*",
+      "mcp__plugin_dreams-agents-plugin_github__issue_read",
+      "mcp__plugin_dreams-agents-plugin_github__pull_request_read"
+    ]
+  }
+}
+```
 
 ## MCP servers
 
@@ -55,6 +89,9 @@ GitHub's hosted server accepts OAuth only from clients with their own registered
 ---
 name: reviewer
 description: Reviews code changes for bugs and missing tests.
+model: haiku # Claude Code
+effort: low # Claude Code
+opencode-model: opencode-go/deepseek-v4.1-flash#low # OpenCode, effort after the hash
 tools: Read, Grep, Glob # Claude Code
 permissions: # OpenCode
   - action: edit
@@ -62,6 +99,8 @@ permissions: # OpenCode
     effect: deny
 ---
 ```
+
+Without a model, OpenCode uses the main agent's.
 
 > [!WARNING]
 > OpenCode ignores `tools`, and Claude Code ignores `permissions`. An agent with only one of them is unrestricted in the other harness.

@@ -6,6 +6,7 @@ import * as z from "zod/v4"
 const Frontmatter = z.object({
   name: z.string(),
   description: z.string(),
+  "opencode-model": z.string().optional(),
   permissions: z
     .array(z.object({ action: z.string(), resource: z.string(), effect: z.enum(["allow", "deny", "ask"]) }))
     .default([]),
