@@ -12,7 +12,7 @@
     },
     "exa": {
       "type": "http",
-      "url": "https://mcp.exa.ai/mcp"
+      "url": "https://mcp.exa.ai/mcp?login"
     },
     "github": {
       "type": "http",

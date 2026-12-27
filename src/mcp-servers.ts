@@ -2,7 +2,7 @@ import type { Mcp } from "@opencode/plugin";
 
 export const mcpServers: Record<string, Mcp.ServerConfig> = {
   context7: { type: "remote", url: "https://mcp.context7.com/mcp/oauth" },
-  exa: { type: "remote", url: "https://mcp.exa.ai/mcp" },
+  exa: { type: "remote", url: "https://mcp.exa.ai/mcp?login" },
   github: {
     type: "remote",
     url: "https://api.githubcopilot.com/mcp/",
