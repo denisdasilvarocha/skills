@@ -3,7 +3,7 @@ name: scout
 description: "Fast read-only codebase search. Use proactively, without being asked and instead of Explore, whenever you need to find files or code, trace how something works, or get project context before planning or editing. Launch several in parallel for unrelated questions. Skip it when you already know the file to read. Tell it what you need to know and why."
 model: haiku
 effort: low
-opencode-model: opencode-go/deepseek-v4.1-flash#low
+opencode-model: opencode-go/deepseek-v4.1-flash#high
 omitClaudeMd: true
 tools: Read, Grep, Glob
 permissions:

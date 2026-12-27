@@ -46,11 +46,11 @@ for (const name of ["scout", "researcher"]) {
     assert.deepEqual(allowed.filter((action) => ["*", "edit", "shell", "execute", "subagent"].includes(action)), [])
   })
 
-  test(`${name} runs on a fast model at low effort in both harnesses`, async () => {
+  test(`${name} runs on its pinned model and effort in both harnesses`, async () => {
     const { data } = matter(await readFile(path.join(root, `agents/${name}.md`), "utf8"))
     assert.equal(data.model, "haiku")
     assert.equal(data.effort, "low")
-    assert.equal(data["opencode-model"], "opencode-go/deepseek-v4.1-flash#low")
+    assert.equal(data["opencode-model"], "opencode-go/deepseek-v4.1-flash#high")
   })
 }
 

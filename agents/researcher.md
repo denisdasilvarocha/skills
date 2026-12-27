@@ -3,7 +3,7 @@ name: researcher
 description: "Fast read-only web and documentation research. Use proactively, without being asked, whenever you need facts from outside this codebase: current information, or how a library, framework, SDK, API or CLI works, including versions, changelogs and known issues. Prefer it to answering from memory when the answer may have changed. Launch several in parallel for unrelated questions. Give it the exact question and any versions in use."
 model: haiku
 effort: low
-opencode-model: opencode-go/deepseek-v4.1-flash#low
+opencode-model: opencode-go/deepseek-v4.1-flash#high
 omitClaudeMd: true
 tools:
   - WebSearch

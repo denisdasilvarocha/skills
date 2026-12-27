@@ -129,11 +129,11 @@ The main agent launches both without being asked:
 
 ## Configuration
 
-| Setting                                  | Default                               | Description                                                                                   |
-| ---------------------------------------- | ------------------------------------- | --------------------------------------------------------------------------------------------- |
-| `GITHUB_PERSONAL_ACCESS_TOKEN`           | None                                  | Environment variable with the token for the `github` MCP server                               |
-| `agents.<name>.model` in `opencode.json` | `opencode-go/deepseek-v4.1-flash#low` | OpenCode model for `scout` or `researcher`. Change it if you have no OpenCode Go subscription |
-| `model`, `effort` in [`agents/`](agents) | `haiku`, `low`                        | Claude Code model and effort for `scout` and `researcher`                                     |
+| Setting                                  | Default                                | Description                                                                                   |
+| ---------------------------------------- | -------------------------------------- | --------------------------------------------------------------------------------------------- |
+| `GITHUB_PERSONAL_ACCESS_TOKEN`           | None                                   | Environment variable with the token for the `github` MCP server                               |
+| `agents.<name>.model` in `opencode.json` | `opencode-go/deepseek-v4.1-flash#high` | OpenCode model for `scout` or `researcher`. Change it if you have no OpenCode Go subscription |
+| `model`, `effort` in [`agents/`](agents) | `haiku`, `low`                         | Claude Code model and effort for `scout` and `researcher`                                     |
 
 ### MCP servers
 
@@ -223,7 +223,7 @@ name: reviewer
 description: Reviews code changes for bugs and missing tests.
 model: haiku # Claude Code
 effort: low # Claude Code
-opencode-model: opencode-go/deepseek-v4.1-flash#low # OpenCode, effort after the hash
+opencode-model: opencode-go/deepseek-v4.1-flash#high # OpenCode, effort after the hash
 tools: Read, Grep, Glob # Claude Code
 permissions: # OpenCode
   - action: edit
