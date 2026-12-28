@@ -7,7 +7,10 @@ export const mcpServers: Record<string, Mcp.ServerConfig> = {
     type: "remote",
     url: "https://api.githubcopilot.com/mcp/",
     oauth: false,
-    headers: { Authorization: `Bearer ${process.env.GITHUB_PERSONAL_ACCESS_TOKEN ?? ""}` },
+    headers: {
+      Authorization: `Bearer ${process.env.GITHUB_PERSONAL_ACCESS_TOKEN ?? ""}`,
+      "X-MCP-Features": "mcp_apps_disable_form_deferral",
+    },
   },
   icloud: { type: "local", command: ["icloud-headless-mcp", "serve", "--access", "write"] },
 };

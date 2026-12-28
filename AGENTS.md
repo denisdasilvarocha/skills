@@ -18,7 +18,7 @@ One plugin for two harnesses, Claude Code and OpenCode v2. Most mistakes here co
 
 ## Keep in sync
 
-- **MCP servers**: `.claude-plugin/plugin.json` and `src/mcp-servers.ts`. Tests compare names only, so check URLs, args and headers yourself. Do not add a root `.mcp.json`: Claude Code would also load it as this repo's project config.
+- **MCP servers**: `.claude-plugin/plugin.json` and `src/mcp-servers.ts`. Tests compare names only, so check URLs, args and headers yourself. Keep GitHub's `X-MCP-Features` header: without it, creating or updating issues and pull requests waits for a form that OpenCode 2.6.7 does not show. Do not add a root `.mcp.json`: Claude Code would also load it as this repo's project config.
 - **Agent access**: `tools` applies only to Claude Code, `permissions` only to OpenCode. An agent with only one is unrestricted in the other. Put the `*` deny first in `permissions`, then the allows.
 - **MCP tool names in agents**: `mcp__plugin_dreams_<server>__<tool>` in `tools`, `<server>_<tool>` in `permissions`.
 - **Agent models**: `model` and `effort` for Claude Code, `opencode-model` (`provider/model#effort`) for OpenCode. Tests pin the values for `scout` and `researcher`.
