@@ -55,7 +55,7 @@ To start one yourself, type `/create-commit` in Claude Code or `@create-commit` 
 ## Plugins
 
 > [!WARNING]
-> The plugins are heavily personalized and won't really work for other people. They add my own agents, models, response style and MCP servers, one of them with write access to iCloud. Install the skills instead.
+> The plugins are heavily personalized and won't really work for other people. They add my own agents, models, response style and MCP servers. Install the skills instead.
 
 **Claude Code**
 
@@ -72,4 +72,4 @@ opencode plugin add github:denisdasilvarocha/skills#main
 
 ## License
 
-[MIT](LICENSE). [`create-skill`](skills/create-skill/LICENSE.txt) and [`create-interview`](skills/create-interview/LICENSE.txt) are adapted from other projects and keep their own licenses. The response style is from [i-have-adhd](https://github.com/ayghri/i-have-adhd).
+[MIT](LICENSE). Adapted from other projects: `create-skill` from [openai/skills](https://github.com/openai/skills) (Apache-2.0), `create-interview` from [mattpocock/skills](https://github.com/mattpocock/skills) (MIT), and the response style from [i-have-adhd](https://github.com/ayghri/i-have-adhd) (MIT).

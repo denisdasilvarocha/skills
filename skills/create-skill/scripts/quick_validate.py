@@ -2,7 +2,7 @@
 """
 Quick validation script for skills - minimal version
 
-Modified from https://github.com/openai/skills (Apache-2.0, see ../LICENSE.txt).
+Modified from https://github.com/openai/skills (Apache-2.0).
 """
 
 import re
