@@ -1,6 +1,6 @@
 ---
 name: improve-instructions
-description: "Writes and improves prompts and instructions for AI models, as short as possible without losing behavior."
+description: Writes and improves prompts and instructions for AI models, as short as possible without losing behavior.
 disable-model-invocation: true
 ---
 

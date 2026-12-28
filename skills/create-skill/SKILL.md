@@ -1,6 +1,6 @@
 ---
 name: create-skill
-description: "Use before creating, editing, or reviewing a SKILL.md or skill description."
+description: Use before creating, editing, or reviewing a SKILL.md or skill description.
 ---
 
 # Create Skill
@@ -149,14 +149,14 @@ Creates the directory and a concise `SKILL.md` starter; resource dirs and exampl
 `description`: usually one sentence, under 160 characters:
 
 1. `Use before <the agent's first concrete action>`: a command, file edit, or access it is about to make. This also triggers mid-task, when the user never names the topic.
-2. Optional `: <keywords>` when tasks don't name the tool, e.g. `run the tests` → `vp`.
+2. Optional `(<keywords>)` when tasks don't name the tool, e.g. `run the tests` → `vp`.
 3. Optional boundary for likely misrouting: `Not for ...`.
 
-Skip what the skill does; the name and body cover it.
+Skip what the skill does; the name and body cover it. Write it without quotes and avoid `: ` inside it, which breaks unquoted YAML.
 
 ```yaml
 # Good
-description: "Use before reading, creating, or editing a PDF file: text extraction, forms, merging."
+description: Use before reading, creating, or editing a PDF file (text extraction, forms, merging).
 
 # Poor
 description: Helps with PDFs.

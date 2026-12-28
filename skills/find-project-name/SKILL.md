@@ -1,6 +1,6 @@
 ---
 name: find-project-name
-description: "Use before suggesting a name for a project, app, library, CLI, or repository. Not for naming variables, files, or branches."
+description: Use before suggesting a name for a project, app, library, CLI, or repository. Not for naming variables, files, or branches.
 ---
 
 # Find Project Name

@@ -25,7 +25,7 @@ Descriptions name the moment to load the skill:
 description: Helps with PDFs.
 
 # After
-description: "Use before reading, creating, or editing a PDF file: text extraction, forms, merging."
+description: Use before reading, creating, or editing a PDF file (text extraction, forms, merging).
 ```
 
 ## Scripts

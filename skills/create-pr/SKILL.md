@@ -1,6 +1,6 @@
 ---
 name: create-pr
-description: "Use before creating, opening, or preparing a pull request: branch cleanup, checks, commit history, title, description."
+description: Use before creating, opening, or preparing a pull request (branch cleanup, checks, commit history, title, description).
 ---
 
 # Create PR

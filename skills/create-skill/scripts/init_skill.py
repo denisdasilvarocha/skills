@@ -22,7 +22,7 @@ ALLOWED_RESOURCES = {"scripts", "references", "assets"}
 
 SKILL_TEMPLATE = """---
 name: {skill_name}
-description: "[TODO: Use before the agent's first concrete action this skill covers.]"
+description: TODO - Use before the agent's first concrete action this skill covers.
 ---
 
 # {skill_title}

@@ -1,6 +1,6 @@
 ---
 name: create-scaffold-project
-description: "Scaffolds a working starter for a stated purpose and stack, with code quality enforced from the first commit."
+description: Scaffolds a working starter for a stated purpose and stack, with code quality enforced from the first commit.
 disable-model-invocation: true
 ---
 

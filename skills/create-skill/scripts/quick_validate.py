@@ -91,7 +91,7 @@ def validate_skill(skill_path):
     if not isinstance(description, str):
         return False, f"Description must be a string, got {type(description).__name__}"
     description = description.strip()
-    if description.startswith("[TODO:"):
+    if description.startswith(("TODO -", "[TODO:")):
         return False, "Description contains an unfinished TODO placeholder"
     if description:
         if "<" in description or ">" in description:

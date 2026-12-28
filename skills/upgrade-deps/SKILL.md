@@ -1,6 +1,6 @@
 ---
 name: upgrade-deps
-description: "Use before upgrading, updating, or bumping dependencies, breaking versions included. Not for adding one or bumping the project's own version."
+description: Use before upgrading, updating, or bumping dependencies, breaking versions included. Not for adding one or bumping the project's own version.
 ---
 
 # Upgrade Dependencies

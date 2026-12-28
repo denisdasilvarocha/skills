@@ -1,6 +1,6 @@
 ---
 name: create-branch
-description: "Use before the first file change of a task on `main` or `master`."
+description: Use before the first file change of a task on `main` or `master`.
 ---
 
 # Create Branch

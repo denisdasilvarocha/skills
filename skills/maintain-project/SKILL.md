@@ -1,6 +1,6 @@
 ---
 name: maintain-project
-description: "Runs a retrospective and maintenance pass on a project and fixes what it finds."
+description: Runs a retrospective and maintenance pass on a project and fixes what it finds.
 disable-model-invocation: true
 ---
 

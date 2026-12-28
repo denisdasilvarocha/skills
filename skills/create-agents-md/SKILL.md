@@ -1,6 +1,6 @@
 ---
 name: create-agents-md
-description: "Use before creating or editing AGENTS.md, CLAUDE.md, or agent rules."
+description: Use before creating or editing AGENTS.md, CLAUDE.md, or agent rules.
 disable-model-invocation: true
 ---
 

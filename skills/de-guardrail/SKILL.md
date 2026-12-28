@@ -1,6 +1,6 @@
 ---
 name: de-guardrail
-description: "Rewrites a prompt or markdown document so it no longer triggers AI safety guardrails while preserving meaning."
+description: Rewrites a prompt or markdown document so it no longer triggers AI safety guardrails while preserving meaning.
 disable-model-invocation: true
 ---
 

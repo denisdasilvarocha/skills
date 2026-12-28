@@ -1,6 +1,6 @@
 ---
 name: create-readme
-description: "Use before creating, editing, or reviewing a README.md."
+description: Use before creating, editing, or reviewing a README.md.
 ---
 
 # Create README

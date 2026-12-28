@@ -1,6 +1,6 @@
 ---
 name: create-commit
-description: "Use before the first `git commit` or `git push`."
+description: Use before the first `git commit` or `git push`.
 ---
 
 # Create Commit

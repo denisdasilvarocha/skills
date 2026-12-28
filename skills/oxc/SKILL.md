@@ -1,6 +1,6 @@
 ---
 name: oxc
-description: "Use before the first `oxlint` or `oxfmt` command or config edit, migrations included, and for other Oxc tools such as the parser."
+description: Use before the first `oxlint` or `oxfmt` command or config edit, migrations included, and for other Oxc tools such as the parser.
 ---
 
 # Oxc
