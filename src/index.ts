@@ -9,7 +9,7 @@ import { readSkills } from "./skills.ts"
 const root = fileURLToPath(new URL("..", import.meta.url))
 
 export default Plugin.define({
-  id: "dreams-agents-plugin",
+  id: "dreams",
   async setup(ctx) {
     const [skills, agents, delegation] = await Promise.all([
       readSkills(root),

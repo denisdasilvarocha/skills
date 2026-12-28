@@ -1,5 +1,5 @@
 {
-  "name": "dreams-agents-plugin",
+  "name": "dreams",
   "version": "0.2.0",
   "private": true,
   "description": "Skills, agents and MCP servers for Claude Code and OpenCode",

@@ -9,20 +9,20 @@ tools:
   - WebSearch
   - WebFetch
   - ToolSearch
-  - mcp__plugin_dreams-agents-plugin_context7__resolve-library-id
-  - mcp__plugin_dreams-agents-plugin_context7__query-docs
-  - mcp__plugin_dreams-agents-plugin_exa__web_search_exa
-  - mcp__plugin_dreams-agents-plugin_exa__web_fetch_exa
-  - mcp__plugin_dreams-agents-plugin_github__search_code
-  - mcp__plugin_dreams-agents-plugin_github__search_repositories
-  - mcp__plugin_dreams-agents-plugin_github__search_issues
-  - mcp__plugin_dreams-agents-plugin_github__search_pull_requests
-  - mcp__plugin_dreams-agents-plugin_github__get_file_contents
-  - mcp__plugin_dreams-agents-plugin_github__issue_read
-  - mcp__plugin_dreams-agents-plugin_github__pull_request_read
-  - mcp__plugin_dreams-agents-plugin_github__list_releases
-  - mcp__plugin_dreams-agents-plugin_github__get_latest_release
-  - mcp__plugin_dreams-agents-plugin_github__get_release_by_tag
+  - mcp__plugin_dreams_context7__resolve-library-id
+  - mcp__plugin_dreams_context7__query-docs
+  - mcp__plugin_dreams_exa__web_search_exa
+  - mcp__plugin_dreams_exa__web_fetch_exa
+  - mcp__plugin_dreams_github__search_code
+  - mcp__plugin_dreams_github__search_repositories
+  - mcp__plugin_dreams_github__search_issues
+  - mcp__plugin_dreams_github__search_pull_requests
+  - mcp__plugin_dreams_github__get_file_contents
+  - mcp__plugin_dreams_github__issue_read
+  - mcp__plugin_dreams_github__pull_request_read
+  - mcp__plugin_dreams_github__list_releases
+  - mcp__plugin_dreams_github__get_latest_release
+  - mcp__plugin_dreams_github__get_release_by_tag
 permissions:
   - { action: "*", resource: "*", effect: deny }
   - { action: websearch, resource: "*", effect: allow }

@@ -2,11 +2,11 @@
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset=".github/assets/logo-dark.svg">
     <source media="(prefers-color-scheme: light)" srcset=".github/assets/logo-light.svg">
-    <img alt="dreams-agents-plugin: crescent moon with two stars" src=".github/assets/logo-light.svg" width="128">
+    <img alt="dreams: crescent moon with two stars" src=".github/assets/logo-light.svg" width="128">
   </picture>
 </p>
 
-# dreams-agents-plugin
+# dreams
 
 Skills, agents and MCP servers for Claude Code and OpenCode v2, from one repository.
 
@@ -18,7 +18,7 @@ Skills, agents and MCP servers for Claude Code and OpenCode v2, from one reposit
 
 ```sh
 claude plugin marketplace add denisdasilvarocha/dreams-agents-plugin
-claude plugin install dreams-agents-plugin@dreams-agents-plugin
+claude plugin install dreams@dreams
 ```
 
 **OpenCode v2**
@@ -49,7 +49,7 @@ cd dreams-agents-plugin
 
 ```sh
 claude plugin marketplace add ./
-claude plugin install dreams-agents-plugin@dreams-agents-plugin
+claude plugin install dreams@dreams
 ```
 
 After an edit, run `/reload-plugins` or start a new session.
@@ -74,16 +74,16 @@ Then add the absolute path to `plugins` in `~/.config/opencode/opencode.json`, o
 `opencode plugin list` shows it with version `local`:
 
 ```text
-ID                    VERSION  SOURCE
-dreams-agents-plugin  local    /absolute/path/to/dreams-agents-plugin
+ID      VERSION  SOURCE
+dreams  local    /absolute/path/to/dreams-agents-plugin
 ```
 
 ## Usage
 
-| Component | Claude Code                           | OpenCode        |
-| --------- | ------------------------------------- | --------------- |
-| Skill     | `/dreams-agents-plugin:create-commit` | `create-commit` |
-| Agent     | `dreams-agents-plugin:scout`          | `scout`         |
+| Component | Claude Code             | OpenCode        |
+| --------- | ----------------------- | --------------- |
+| Skill     | `/dreams:create-commit` | `create-commit` |
+| Agent     | `dreams:scout`          | `scout`         |
 
 ### Skills
 
@@ -112,7 +112,7 @@ These run only when you invoke them:
 | [`maintain-project`](skills/maintain-project/SKILL.md)               | Retrospective and maintenance pass on a project                              |
 
 ```text
-/dreams-agents-plugin:create-scaffold-project Rust MCP server with rmcp and mise
+/dreams:create-scaffold-project Rust MCP server with rmcp and mise
 ```
 
 ### Agents
@@ -160,13 +160,13 @@ Claude Code asks before it uses web and MCP tools, and a plugin cannot grant the
     "allow": [
       "WebSearch",
       "WebFetch",
-      "mcp__plugin_dreams-agents-plugin_context7__*",
-      "mcp__plugin_dreams-agents-plugin_exa__*",
-      "mcp__plugin_dreams-agents-plugin_github__get_*",
-      "mcp__plugin_dreams-agents-plugin_github__list_*",
-      "mcp__plugin_dreams-agents-plugin_github__search_*",
-      "mcp__plugin_dreams-agents-plugin_github__issue_read",
-      "mcp__plugin_dreams-agents-plugin_github__pull_request_read"
+      "mcp__plugin_dreams_context7__*",
+      "mcp__plugin_dreams_exa__*",
+      "mcp__plugin_dreams_github__get_*",
+      "mcp__plugin_dreams_github__list_*",
+      "mcp__plugin_dreams_github__search_*",
+      "mcp__plugin_dreams_github__issue_read",
+      "mcp__plugin_dreams_github__pull_request_read"
     ]
   }
 }

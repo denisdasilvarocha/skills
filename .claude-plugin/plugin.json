@@ -1,9 +1,9 @@
 {
-  "name": "dreams-agents-plugin",
+  "name": "dreams",
   "version": "0.2.0",
   "description": "Skills, agents and MCP servers for Claude Code and OpenCode",
   "author": {
-    "name": "dreams-agents-plugin"
+    "name": "dreams"
   },
   "mcpServers": {
     "context7": {
