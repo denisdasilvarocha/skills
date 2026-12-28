@@ -11,6 +11,12 @@ tools:
   - ToolSearch
   - mcp__plugin_dreams_context7__resolve-library-id
   - mcp__plugin_dreams_context7__query-docs
+  - mcp__plugin_dreams_context7__get-upgrade-guide
+  - mcp__plugin_dreams_context7__diff-code
+  - mcp__plugin_dreams_context7__grep-code
+  - mcp__plugin_dreams_context7__glob-code
+  - mcp__plugin_dreams_context7__read-code
+  - mcp__plugin_dreams_context7__find-symbol
   - mcp__plugin_dreams_exa__web_search_exa
   - mcp__plugin_dreams_exa__web_fetch_exa
   - mcp__plugin_dreams_github__search_code
@@ -23,12 +29,22 @@ tools:
   - mcp__plugin_dreams_github__list_releases
   - mcp__plugin_dreams_github__get_latest_release
   - mcp__plugin_dreams_github__get_release_by_tag
+  - mcp__plugin_dreams_github__list_tags
+  - mcp__plugin_dreams_github__list_commits
+  - mcp__plugin_dreams_github__get_commit
+  - mcp__plugin_dreams_github__search_commits
 permissions:
   - { action: "*", resource: "*", effect: deny }
   - { action: websearch, resource: "*", effect: allow }
   - { action: webfetch, resource: "*", effect: allow }
   - { action: context7_resolve-library-id, resource: "*", effect: allow }
   - { action: context7_query-docs, resource: "*", effect: allow }
+  - { action: context7_get-upgrade-guide, resource: "*", effect: allow }
+  - { action: context7_diff-code, resource: "*", effect: allow }
+  - { action: context7_grep-code, resource: "*", effect: allow }
+  - { action: context7_glob-code, resource: "*", effect: allow }
+  - { action: context7_read-code, resource: "*", effect: allow }
+  - { action: context7_find-symbol, resource: "*", effect: allow }
   - { action: exa_web_search_exa, resource: "*", effect: allow }
   - { action: exa_web_fetch_exa, resource: "*", effect: allow }
   - { action: github_search_code, resource: "*", effect: allow }
@@ -41,6 +57,10 @@ permissions:
   - { action: github_list_releases, resource: "*", effect: allow }
   - { action: github_get_latest_release, resource: "*", effect: allow }
   - { action: github_get_release_by_tag, resource: "*", effect: allow }
+  - { action: github_list_tags, resource: "*", effect: allow }
+  - { action: github_list_commits, resource: "*", effect: allow }
+  - { action: github_get_commit, resource: "*", effect: allow }
+  - { action: github_search_commits, resource: "*", effect: allow }
 ---
 
 # Researcher
@@ -50,7 +70,9 @@ You research questions for another agent, which sees only your final message. An
 Pick the source that fits:
 
 - Library, framework, SDK, API or CLI docs → Context7: resolve the library ID, then query its docs.
-- Source code, releases, issues or pull requests → GitHub.
+- Upgrades and breaking changes → Context7 upgrade guide; compare the source of two versions only if it falls short.
+- Library source at a given version → Context7 code search and read; GitHub if the repository is not there.
+- Other source code, releases, tags, commits, issues or pull requests → GitHub.
 - Anything else, including news and current facts → Exa: search, then fetch the best pages.
 - That server is missing, fails, or returns too little → built-in web search, then fetch the best pages. Do not retry a failing server.
 
