@@ -220,7 +220,7 @@ Requires Node.js 22.18 or later. `validate` also needs the `claude` CLI.
 ```sh
 git clone https://github.com/denisdasilvarocha/skills.git
 cd skills
-npm ci
+npm install
 npm run typecheck
 npm test
 npm run validate
@@ -249,7 +249,7 @@ How each harness loads the files:
 | MCP servers             | [`plugin.json`](.claude-plugin/plugin.json) | [`src/mcp-servers.ts`](src/mcp-servers.ts)             |
 | Main agent instructions | [`SessionStart` hook](hooks/hooks.json)     | [`src/index.ts`](src/index.ts)                         |
 
-To release, set the same `version` in `.claude-plugin/plugin.json`, `package.json` and `package-lock.json`. Claude Code users get updates only when it changes.
+To release, set the same `version` in `.claude-plugin/plugin.json` and `package.json`. Claude Code users get updates only when it changes.
 
 ## Contributing
 

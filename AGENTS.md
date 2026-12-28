@@ -39,9 +39,9 @@ One plugin for two harnesses, Claude Code and OpenCode v2. Most mistakes here co
 ## Code
 
 - Node runs the TypeScript directly, with no build step. Use `.ts` import extensions, `import type`, and no enums, namespaces or parameter properties.
-- Packages imported by `src/` belong in `dependencies`: OpenCode loads the source, and local installs use `npm ci --omit=dev`.
-- Keep `package-lock.json`: Claude Code installs dependencies only with an npm or Bun lockfile.
+- Packages imported by `src/` belong in `dependencies`: OpenCode loads the source.
+- Never commit an npm or Bun lockfile: with one, Claude Code installs the npm packages for every user, though only OpenCode needs them.
 
 ## Release
 
-Set the same `version` in `.claude-plugin/plugin.json`, `package.json` and `package-lock.json`, then commit as `chore: release X.Y.Z`. Claude Code users get updates only when the version changes.
+Set the same `version` in `.claude-plugin/plugin.json` and `package.json`, then commit as `chore: release X.Y.Z`. Claude Code users get updates only when the version changes.
