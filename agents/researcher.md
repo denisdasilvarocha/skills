@@ -10,16 +10,16 @@ tools:
   - WebFetch
   - Bash
   - ToolSearch
-  - mcp__plugin_dreams_context7__resolve-library-id
-  - mcp__plugin_dreams_context7__query-docs
-  - mcp__plugin_dreams_context7__get-upgrade-guide
-  - mcp__plugin_dreams_context7__diff-code
-  - mcp__plugin_dreams_context7__grep-code
-  - mcp__plugin_dreams_context7__glob-code
-  - mcp__plugin_dreams_context7__read-code
-  - mcp__plugin_dreams_context7__find-symbol
-  - mcp__plugin_dreams_exa__web_search_exa
-  - mcp__plugin_dreams_exa__web_fetch_exa
+  - mcp__plugin_denisdasilvarocha_context7__resolve-library-id
+  - mcp__plugin_denisdasilvarocha_context7__query-docs
+  - mcp__plugin_denisdasilvarocha_context7__get-upgrade-guide
+  - mcp__plugin_denisdasilvarocha_context7__diff-code
+  - mcp__plugin_denisdasilvarocha_context7__grep-code
+  - mcp__plugin_denisdasilvarocha_context7__glob-code
+  - mcp__plugin_denisdasilvarocha_context7__read-code
+  - mcp__plugin_denisdasilvarocha_context7__find-symbol
+  - mcp__plugin_denisdasilvarocha_exa__web_search_exa
+  - mcp__plugin_denisdasilvarocha_exa__web_fetch_exa
 permissions:
   - { action: "*", resource: "*", effect: deny }
   - { action: websearch, resource: "*", effect: allow }

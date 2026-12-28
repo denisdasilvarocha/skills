@@ -61,7 +61,7 @@ To start one yourself, type `/create-commit` in Claude Code or `@create-commit` 
 
 ```sh
 claude plugin marketplace add denisdasilvarocha/skills
-claude plugin install dreams@dreams
+claude plugin install denisdasilvarocha@dreams
 ```
 
 **OpenCode v2**

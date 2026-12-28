@@ -86,7 +86,7 @@ test("researcher can use the same MCP tools in both harnesses", async () => {
   const servers = Object.keys(mcpServers)
   const claude = data.tools
     .filter((tool: string) => tool.startsWith("mcp__"))
-    .map((tool: string) => tool.replace("mcp__plugin_dreams_", "").replace("__", "_"))
+    .map((tool: string) => tool.replace("mcp__plugin_denisdasilvarocha_", "").replace("__", "_"))
   const opencode = data.permissions
     .map(({ action }: { action: string }) => action)
     .filter((action: string) => servers.some((server) => action.startsWith(`${server}_`)))

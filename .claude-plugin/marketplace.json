@@ -7,7 +7,7 @@
   },
   "plugins": [
     {
-      "name": "dreams",
+      "name": "denisdasilvarocha",
       "source": ".",
       "description": "Skills, agents and MCP servers for Claude Code and OpenCode"
     }
