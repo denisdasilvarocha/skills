@@ -11,11 +11,13 @@ const root = fileURLToPath(new URL("..", import.meta.url))
 export default Plugin.define({
   id: "dreams",
   async setup(ctx) {
-    const [skills, agents, delegation] = await Promise.all([
+    const [skills, agents, delegation, adhd] = await Promise.all([
       readSkills(root),
       readAgents(root),
       readFile(path.join(root, "instructions/delegation.md"), "utf8"),
+      readFile(path.join(root, "instructions/adhd.md"), "utf8"),
     ])
+    const instructions = `${delegation}\n${adhd}`
 
     await ctx.skill.transform((editor) => {
       for (const skill of skills) editor.add(skill)
@@ -38,8 +40,8 @@ export default Plugin.define({
           const current = agent.instructions
           agent.instructions =
             typeof current === "object"
-              ? { ...current, selected: `${current.selected}\n\n${delegation}` }
-              : [current, delegation].filter(Boolean).join("\n\n")
+              ? { ...current, selected: `${current.selected}\n\n${instructions}` }
+              : [current, instructions].filter(Boolean).join("\n\n")
         })
       }
     })

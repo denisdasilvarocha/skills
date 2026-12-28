@@ -127,6 +127,10 @@ The main agent launches both without being asked:
 
 [`instructions/delegation.md`](instructions/delegation.md) tells it when to do so.
 
+### Response style
+
+[`instructions/adhd.md`](instructions/adhd.md) shapes the main agent's replies for readers with ADHD: next action first, short numbered steps, no filler. Say `normal mode` to turn it off for the session.
+
 ## Configuration
 
 | Setting                                  | Default                                | Description                                                                                   |
@@ -209,7 +213,7 @@ How each harness loads the files:
 | ----------------------- | ------------------------------------------- | ------------------------------------------------------ |
 | Skills, agents          | Directly                                    | [`src/index.ts`](src/index.ts), through the plugin API |
 | MCP servers             | [`plugin.json`](.claude-plugin/plugin.json) | [`src/mcp-servers.ts`](src/mcp-servers.ts)             |
-| Delegation instructions | [`SessionStart` hook](hooks/hooks.json)     | [`src/index.ts`](src/index.ts)                         |
+| Main agent instructions | [`SessionStart` hook](hooks/hooks.json)     | [`src/index.ts`](src/index.ts)                         |
 
 > [!IMPORTANT]
 > Keep `package-lock.json` committed: Claude Code installs the plugin's dependencies only with an npm or Bun lockfile.

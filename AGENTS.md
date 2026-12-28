@@ -14,7 +14,7 @@ One plugin for two harnesses, Claude Code and OpenCode v2. Most mistakes here co
 
 - Claude Code reads `skills/`, `agents/`, `.claude-plugin/plugin.json` and `hooks/hooks.json` directly. It never runs `src/`.
 - OpenCode runs `src/index.ts`, which registers everything through the plugin API. It ignores `plugin.json` and `hooks/`.
-- `instructions/delegation.md` is injected into every main agent: by the `SessionStart` hook in Claude Code, by `src/index.ts` in OpenCode.
+- `instructions/delegation.md` and `instructions/adhd.md` are injected into every main agent: by the `SessionStart` hook in Claude Code, by `src/index.ts` in OpenCode.
 
 ## Keep in sync
 

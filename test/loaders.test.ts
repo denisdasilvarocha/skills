@@ -1,9 +1,11 @@
 import assert from "node:assert/strict"
+import { execFileSync } from "node:child_process"
 import { readdir, readFile } from "node:fs/promises"
 import path from "node:path"
 import { test } from "node:test"
 import matter from "gray-matter"
 import { readAgents } from "../src/agents.ts"
+import plugin from "../src/index.ts"
 import { mcpServers } from "../src/mcp-servers.ts"
 import { readSkills } from "../src/skills.ts"
 
@@ -29,6 +31,29 @@ test("disable-model-invocation turns off autoinvoke", async () => {
 test("both harnesses define the same MCP servers", async () => {
   const manifest = JSON.parse(await readFile(path.join(root, ".claude-plugin/plugin.json"), "utf8"))
   assert.deepEqual(Object.keys(mcpServers).sort(), Object.keys(manifest.mcpServers).sort())
+})
+
+test("both harnesses inject every instructions file into the main agent", async () => {
+  const { hooks } = JSON.parse(await readFile(path.join(root, "hooks/hooks.json"), "utf8"))
+  const claude = execFileSync("sh", ["-c", hooks.SessionStart[0].hooks[0].command], {
+    encoding: "utf8",
+    env: { ...process.env, CLAUDE_PLUGIN_ROOT: root },
+  })
+
+  const build = { id: "build", mode: "primary", hidden: false, instructions: "", permissions: [] }
+  const editor = {
+    list: () => [build],
+    update: (id: string, change: (agent: object) => void) => change(id === "build" ? build : { permissions: [] }),
+  }
+  const ignore = { transform: async () => {} }
+  const agent = { transform: async (change: (value: typeof editor) => void) => change(editor) }
+  await plugin.setup({ skill: ignore, mcp: ignore, agent } as unknown as Parameters<typeof plugin.setup>[0])
+
+  for (const file of await readdir(path.join(root, "instructions"))) {
+    const content = await readFile(path.join(root, "instructions", file), "utf8")
+    assert.ok(claude.includes(content), `Claude Code misses ${file}`)
+    assert.ok(build.instructions.includes(content), `OpenCode misses ${file}`)
+  }
 })
 
 const writeTools = ["Edit", "Write", "NotebookEdit", "PowerShell", "Agent"]
