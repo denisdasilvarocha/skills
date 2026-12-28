@@ -34,4 +34,5 @@ At the end you choose what happens next:
 
 ## More
 
-Full instructions: [SKILL.md](SKILL.md)
+- Full instructions: [SKILL.md](SKILL.md)
+- Adapted from [mattpocock/skills](https://github.com/mattpocock/skills), MIT: [LICENSE.txt](LICENSE.txt)

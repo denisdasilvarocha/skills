@@ -3,8 +3,19 @@
   "version": "0.4.0",
   "description": "Skills, agents and MCP servers for Claude Code and OpenCode",
   "author": {
-    "name": "dreams"
+    "name": "Denis Da Silva Rocha",
+    "url": "https://github.com/denisdasilvarocha"
   },
+  "homepage": "https://github.com/denisdasilvarocha/skills#readme",
+  "repository": "https://github.com/denisdasilvarocha/skills",
+  "license": "MIT",
+  "keywords": [
+    "claude-code",
+    "opencode",
+    "agent-skills",
+    "subagents",
+    "mcp"
+  ],
   "mcpServers": {
     "context7": {
       "type": "http",

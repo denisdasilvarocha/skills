@@ -41,4 +41,5 @@ The first creates a starter skill. The second checks frontmatter, naming and lef
 
 ## More
 
-Full instructions: [SKILL.md](SKILL.md)
+- Full instructions: [SKILL.md](SKILL.md)
+- Adapted from [openai/skills](https://github.com/openai/skills), Apache-2.0: [LICENSE.txt](LICENSE.txt)

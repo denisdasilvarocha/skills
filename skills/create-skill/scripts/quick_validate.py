@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """
 Quick validation script for skills - minimal version
+
+Modified from https://github.com/openai/skills (Apache-2.0, see ../LICENSE.txt).
 """
 
 import re
