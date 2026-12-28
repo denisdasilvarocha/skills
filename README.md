@@ -31,7 +31,7 @@ Then sign in to the [MCP servers](#mcp-servers).
 
 ## Features
 
-- 14 [skills](#skills) for commits, branches, READMEs, dependency upgrades and more
+- 15 [skills](#skills) for commits, branches, pull requests, READMEs, dependency upgrades and more
 - 2 read-only [agents](#agents), launched without being asked
 - 4 [MCP servers](#mcp-servers): `context7`, `exa`, `github`, `icloud`
 - Same skill and agent files in both harnesses
@@ -93,6 +93,7 @@ The agent loads these itself when a task matches:
 | -------------------------------------------------------- | -------------------------------------------------- |
 | [`create-branch`](skills/create-branch/SKILL.md)         | Before the first file change on `main` or `master` |
 | [`create-commit`](skills/create-commit/SKILL.md)         | Before the first commit or push                    |
+| [`create-pr`](skills/create-pr/SKILL.md)                 | Clean up, check and open a pull request            |
 | [`create-readme`](skills/create-readme/SKILL.md)         | Create, edit or review a README                    |
 | [`create-skill`](skills/create-skill/SKILL.md)           | Create, edit or review a skill                     |
 | [`find-project-name`](skills/find-project-name/SKILL.md) | Name a project, app, library, CLI or repository    |
