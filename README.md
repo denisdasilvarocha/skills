@@ -17,14 +17,14 @@ Skills, agents and MCP servers for Claude Code and OpenCode v2, from one reposit
 **Claude Code**
 
 ```sh
-claude plugin marketplace add denisdasilvarocha/dreams-agents-plugin
+claude plugin marketplace add denisdasilvarocha/skills
 claude plugin install dreams@dreams
 ```
 
 **OpenCode v2**
 
 ```sh
-opencode plugin add github:denisdasilvarocha/dreams-agents-plugin#main
+opencode plugin add github:denisdasilvarocha/skills#main
 ```
 
 Then sign in to the [MCP servers](#mcp-servers).
@@ -41,8 +41,8 @@ Then sign in to the [MCP servers](#mcp-servers).
 Both harnesses read the files in place, so keep the directory.
 
 ```sh
-git clone https://github.com/denisdasilvarocha/dreams-agents-plugin.git
-cd dreams-agents-plugin
+git clone https://github.com/denisdasilvarocha/skills.git
+cd skills
 ```
 
 **Claude Code** ([docs](https://code.claude.com/docs/en/discover-plugins))
@@ -67,7 +67,7 @@ Then add the absolute path to `plugins` in `~/.config/opencode/opencode.json`, o
 ```json
 {
   "$schema": "https://opencode.ai/config.json",
-  "plugins": ["/absolute/path/to/dreams-agents-plugin"]
+  "plugins": ["/absolute/path/to/skills"]
 }
 ```
 
@@ -75,7 +75,7 @@ Then add the absolute path to `plugins` in `~/.config/opencode/opencode.json`, o
 
 ```text
 ID      VERSION  SOURCE
-dreams  local    /absolute/path/to/dreams-agents-plugin
+dreams  local    /absolute/path/to/skills
 ```
 
 ## Usage
@@ -187,8 +187,8 @@ Claude Code asks before it uses web and MCP tools and may ask before `gh` comman
 Requires Node.js 22.18 or later and [Vite+](https://viteplus.dev).
 
 ```sh
-git clone https://github.com/denisdasilvarocha/dreams-agents-plugin.git
-cd dreams-agents-plugin
+git clone https://github.com/denisdasilvarocha/skills.git
+cd skills
 vp install
 vp run typecheck
 vp run test
