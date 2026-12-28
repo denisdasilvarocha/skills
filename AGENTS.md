@@ -25,7 +25,7 @@ One plugin for two harnesses, Claude Code and OpenCode v2. Most mistakes here co
 - **Agent models**: `model` and `effort` for Claude Code, `opencode-model` (`provider/model#effort`) for OpenCode. Tests pin the values for `scout` and `researcher`.
 - **New agents**: the read-only tests cover only `scout` and `researcher`. Add a new read-only agent to that list in `test/loaders.test.ts`.
 - **README**: it covers the skills; the plugins get only a short warning and the install commands. Update its tables when you add, remove or change a skill.
-- **Licenses**: `create-skill`, `create-interview` and `instructions/adhd.md` are adapted from other projects. Keep their `LICENSE.txt` files and `licenses/i-have-adhd.txt`, and add the license when you adapt something else.
+- **Licenses**: `create-skill` and `create-interview` are adapted from other projects. Keep their `LICENSE.txt` files.
 - **Skill READMEs**: every skill has a short `README.md` for users, with usage and examples. Update it when the skill's behavior changes. Do not link it from `SKILL.md`.
 
 ## Skills

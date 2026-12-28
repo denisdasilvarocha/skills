@@ -72,4 +72,4 @@ opencode plugin add github:denisdasilvarocha/skills#main
 
 ## License
 
-[MIT](LICENSE). [`create-skill`](skills/create-skill/LICENSE.txt), [`create-interview`](skills/create-interview/LICENSE.txt) and the [response style](licenses/i-have-adhd.txt) are adapted from other projects and keep their own licenses.
+[MIT](LICENSE). [`create-skill`](skills/create-skill/LICENSE.txt) and [`create-interview`](skills/create-interview/LICENSE.txt) are adapted from other projects and keep their own licenses. The response style is from [i-have-adhd](https://github.com/ayghri/i-have-adhd).

@@ -24,7 +24,6 @@
   "files": [
     "agents",
     "instructions",
-    "licenses",
     "skills",
     "src"
   ],
