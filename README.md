@@ -10,80 +10,93 @@
 
 Skills, agents and MCP servers for Claude Code and OpenCode v2, from one repository.
 
-[![Claude Code plugin](https://img.shields.io/badge/Claude_Code-plugin-24292f)](https://code.claude.com/docs/en/plugins) [![OpenCode v2 plugin](https://img.shields.io/badge/OpenCode_v2-plugin-24292f)](https://opencode.ai/docs/plugins) [![Node.js 22.18+](https://img.shields.io/badge/Node.js-22.18%2B-24292f)](https://nodejs.org)
+[![Claude Code plugin](https://img.shields.io/badge/Claude_Code-plugin-24292f)](https://code.claude.com/docs/en/plugins) [![OpenCode v2 plugin](https://img.shields.io/badge/OpenCode_v2-plugin-24292f)](https://opencode.ai/docs/plugins) [![Agent skills](https://img.shields.io/badge/skills.sh-skills-24292f)](https://www.skills.sh/docs) [![MIT license](https://img.shields.io/badge/license-MIT-24292f)](LICENSE)
 
-## Quick start
+## Install
 
-**Claude Code**
+| You want                                                              | Use                                                                       |
+| --------------------------------------------------------------------- | ------------------------------------------------------------------------- |
+| Skills, agents, MCP servers and the [response style](#response-style) | The plugin for [Claude Code](#claude-code) or [OpenCode v2](#opencode-v2) |
+| Only the skills, in any coding agent                                  | [skills.sh](#skills-only)                                                 |
+
+### Claude Code
 
 ```sh
 claude plugin marketplace add denisdasilvarocha/skills
 claude plugin install dreams@dreams
 ```
 
-**OpenCode v2**
+Start a new session, then run `/mcp` to sign in to the [MCP servers](#mcp-servers).
+
+<details>
+<summary>Update or uninstall</summary>
+
+```sh
+claude plugin marketplace update dreams
+claude plugin update dreams@dreams
+```
+
+```sh
+claude plugin uninstall dreams@dreams
+claude plugin marketplace remove dreams
+```
+
+</details>
+
+### OpenCode v2
 
 ```sh
 opencode plugin add github:denisdasilvarocha/skills#main
 ```
 
-Then sign in to the [MCP servers](#mcp-servers).
+Run `/mcps` to sign in to the [MCP servers](#mcp-servers). No OpenCode Go subscription? [Change the agents' model](#agent-models).
 
-## Features
+<details>
+<summary>Update or uninstall</summary>
 
-- 15 [skills](#skills) for commits, branches, pull requests, READMEs, dependency upgrades and more
+OpenCode follows `main` and updates the plugin by itself. To update now:
+
+```sh
+opencode plugin update
+```
+
+```sh
+opencode plugin remove github:denisdasilvarocha/skills#main
+```
+
+</details>
+
+### Skills only
+
+Works with every agent that [skills.sh](https://www.skills.sh/docs) supports. Skip it if you installed the plugin, which already includes the skills.
+
+```sh
+npx skills add denisdasilvarocha/skills
+```
+
+```sh
+npx skills add denisdasilvarocha/skills --list
+npx skills add denisdasilvarocha/skills --skill create-commit --skill create-pr
+npx skills add denisdasilvarocha/skills --skill '*' --agent claude-code --agent opencode --global
+```
+
+The first lists the skills, the second installs two of them, the third installs all of them for every project. Update with `npx skills update`.
+
+## What you get
+
+- 14 [skills](#skills) for commits, branches, pull requests, READMEs, dependency upgrades and more
 - 2 read-only [agents](#agents), launched without being asked
 - 3 [MCP servers](#mcp-servers): `context7`, `exa`, `icloud`
-- Same skill and agent files in both harnesses
-
-## Install from a local clone
-
-Both harnesses read the files in place, so keep the directory.
-
-```sh
-git clone https://github.com/denisdasilvarocha/skills.git
-cd skills
-```
-
-**Claude Code** ([docs](https://code.claude.com/docs/en/discover-plugins))
-
-```sh
-claude plugin marketplace add ./
-claude plugin install dreams@dreams
-```
-
-After an edit, run `/reload-plugins` or start a new session.
-
-**OpenCode v2** ([docs](https://opencode.ai/docs/plugins))
-
-`opencode plugin add` accepts only npm and Git packages. Install the dependencies, which OpenCode does not do for local plugins:
-
-```sh
-npm ci --omit=dev
-```
-
-Then add the absolute path to `plugins` in `~/.config/opencode/opencode.json`, or in a project's `opencode.json` to load it only there:
-
-```json
-{
-  "$schema": "https://opencode.ai/config.json",
-  "plugins": ["/absolute/path/to/skills"]
-}
-```
-
-`opencode plugin list` shows it with version `local`:
-
-```text
-ID      VERSION  SOURCE
-dreams  local    /absolute/path/to/skills
-```
+- A [response style](#response-style) for readers with ADHD, on by default
 
 ## Usage
 
-| Component | Claude Code             | OpenCode        |
-| --------- | ----------------------- | --------------- |
-| Skill     | `/dreams:create-commit` | `create-commit` |
-| Agent     | `dreams:scout`          | `scout`         |
+| Component | Claude Code             | OpenCode         |
+| --------- | ----------------------- | ---------------- |
+| Skill     | `/dreams:create-commit` | `@create-commit` |
+| Agent     | `dreams:scout`          | `scout`          |
+
+The skill pages below write `/create-commit`. That is the exact command in Claude Code when you install through skills.sh.
 
 ### Skills
 
@@ -103,14 +116,13 @@ The agent loads these itself when a task matches:
 
 These run only when you invoke them:
 
-| Skill                                                                 | Use                                                                          |
-| --------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
-| [`create-agents-md`](skills/create-agents-md/README.md)               | Create or edit `AGENTS.md`, `CLAUDE.md` or agent rules                       |
-| [`create-interview`](skills/create-interview/README.md)               | Settle every open decision in an idea or plan                                |
-| [`create-scaffold-project`](skills/create-scaffold-project/README.md) | Scaffold a working starter for a purpose and stack                           |
-| [`de-guardrail`](skills/de-guardrail/README.md)                       | Reword a prompt or document that triggers AI safety guardrails, same meaning |
-| [`improve-instructions`](skills/improve-instructions/README.md)       | Write and shorten prompts and instructions                                   |
-| [`maintain-project`](skills/maintain-project/README.md)               | Retrospective and maintenance pass on a project                              |
+| Skill                                                                 | Use                                                    |
+| --------------------------------------------------------------------- | ------------------------------------------------------ |
+| [`create-agents-md`](skills/create-agents-md/README.md)               | Create or edit `AGENTS.md`, `CLAUDE.md` or agent rules |
+| [`create-interview`](skills/create-interview/README.md)               | Settle every open decision in an idea or plan          |
+| [`create-scaffold-project`](skills/create-scaffold-project/README.md) | Scaffold a working starter for a purpose and stack     |
+| [`improve-instructions`](skills/improve-instructions/README.md)       | Write and shorten prompts and instructions             |
+| [`maintain-project`](skills/maintain-project/README.md)               | Retrospective and maintenance pass on a project        |
 
 ```text
 /dreams:create-scaffold-project Rust MCP server with rmcp and mise
@@ -118,25 +130,18 @@ These run only when you invoke them:
 
 ### Agents
 
-The main agent launches both without being asked:
+The main agent launches both without being asked, as [`instructions/delegation.md`](instructions/delegation.md) tells it to:
 
 | Agent                                | Finds                            | Sources                                                                       |
 | ------------------------------------ | -------------------------------- | ----------------------------------------------------------------------------- |
 | [`scout`](agents/scout.md)           | Files, code and project context  | Read, grep, glob                                                              |
 | [`researcher`](agents/researcher.md) | Docs, versions and current facts | Context7, Exa and read-only `gh` commands, then built-in web search and fetch |
 
-[`instructions/delegation.md`](instructions/delegation.md) tells it when to do so.
-
 ### Response style
 
 [`instructions/adhd.md`](instructions/adhd.md) shapes the main agent's replies for readers with ADHD: next action first, short numbered steps, no filler. Say `normal mode` to turn it off for the session.
 
 ## Configuration
-
-| Setting                                  | Default                                | Description                                                                                   |
-| ---------------------------------------- | -------------------------------------- | --------------------------------------------------------------------------------------------- |
-| `agents.<name>.model` in `opencode.json` | `opencode-go/deepseek-v4.1-flash#high` | OpenCode model for `scout` or `researcher`. Change it if you have no OpenCode Go subscription |
-| `model`, `effort` in [`agents/`](agents) | `haiku`, `low`                         | Claude Code model and effort for `scout` and `researcher`                                     |
 
 ### MCP servers
 
@@ -146,16 +151,36 @@ The main agent launches both without being asked:
 | [`exa`](https://exa.ai/docs/get-started/exa-mcp)    | Remote    | Sign in with OAuth                                                                    |
 | `icloud`                                            | Local     | Put `icloud-headless-mcp` on `PATH`, then run its `app-password` and `login` commands |
 
-To sign in, run `/mcp` in Claude Code or `/mcps` in OpenCode and select the server.
+`icloud` is optional. Without the binary it shows as failed and everything else works. To hide it, disable the server in `/mcp` or `/mcps`.
 
 > [!WARNING]
-> `icloud` runs with `--access write`: agents can change your mail, calendar, contacts, notes, reminders and files. To prevent that, use `--access read` in both [`plugin.json`](.claude-plugin/plugin.json) and [`src/mcp-servers.ts`](src/mcp-servers.ts).
+> `icloud` runs with `--access write`: once you set it up, agents can change your mail, calendar, contacts, notes, reminders and files.
+
+### Agent models
+
+| Harness     | Default                                | Change it                                                      |
+| ----------- | -------------------------------------- | -------------------------------------------------------------- |
+| Claude Code | `haiku`, effort `low`                  | `model` and `effort` in [`agents/`](agents), in your own clone |
+| OpenCode    | `opencode-go/deepseek-v4.1-flash#high` | `~/.config/opencode/opencode.json`                             |
+
+The OpenCode default needs an OpenCode Go subscription. To use another model:
+
+```json
+{
+  "$schema": "https://opencode.ai/config.json",
+  "agents": {
+    "scout": { "model": "anthropic/claude-haiku-5-5" },
+    "researcher": { "model": "anthropic/claude-haiku-5-5" }
+  }
+}
+```
 
 ### GitHub
 
 `researcher` uses the [GitHub CLI](https://cli.github.com). Install `gh` and sign in with `gh auth login`. It is told to run only commands that read, such as `gh search` and `gh release view`. OpenCode enforces that; Claude Code gives it all of Bash, under your own permission rules.
 
-### Let `researcher` work without prompts
+<details>
+<summary>Let <code>researcher</code> work without prompts in Claude Code</summary>
 
 Claude Code asks before it uses web and MCP tools and may ask before `gh` commands, and a plugin cannot grant them. Add this to `~/.claude/settings.json`. The rules apply to the whole session:
 
@@ -186,17 +211,19 @@ Claude Code asks before it uses web and MCP tools and may ask before `gh` comman
 }
 ```
 
+</details>
+
 ## Development
 
-Requires Node.js 22.18 or later and [Vite+](https://viteplus.dev).
+Requires Node.js 22.18 or later. `validate` also needs the `claude` CLI.
 
 ```sh
 git clone https://github.com/denisdasilvarocha/skills.git
 cd skills
-vp install
-vp run typecheck
-vp run test
-vp run validate
+npm ci
+npm run typecheck
+npm test
+npm run validate
 ```
 
 Try local changes in Claude Code for one session, without installing:
@@ -205,7 +232,14 @@ Try local changes in Claude Code for one session, without installing:
 claude --plugin-dir .
 ```
 
-For OpenCode, see [Install from a local clone](#install-from-a-local-clone).
+In OpenCode, add the absolute path of the clone to `plugins` in `~/.config/opencode/opencode.json`:
+
+```json
+{
+  "$schema": "https://opencode.ai/config.json",
+  "plugins": ["/absolute/path/to/skills"]
+}
+```
 
 How each harness loads the files:
 
@@ -215,10 +249,7 @@ How each harness loads the files:
 | MCP servers             | [`plugin.json`](.claude-plugin/plugin.json) | [`src/mcp-servers.ts`](src/mcp-servers.ts)             |
 | Main agent instructions | [`SessionStart` hook](hooks/hooks.json)     | [`src/index.ts`](src/index.ts)                         |
 
-> [!IMPORTANT]
-> Keep `package-lock.json` committed: Claude Code installs the plugin's dependencies only with an npm or Bun lockfile.
-
-To release, raise `version` in both `.claude-plugin/plugin.json` and `package.json`. Claude Code users get updates only when it changes.
+To release, set the same `version` in `.claude-plugin/plugin.json`, `package.json` and `package-lock.json`. Claude Code users get updates only when it changes.
 
 ## Contributing
 
@@ -252,7 +283,7 @@ Without a model, OpenCode uses the main agent's.
 
 ### Add an MCP server
 
-Define it once per harness, under the same name. `vp run test` fails if the names differ.
+Define it once per harness, under the same name. `npm test` fails if the names differ.
 
 Claude Code, in [`.claude-plugin/plugin.json`](.claude-plugin/plugin.json) ([docs](https://code.claude.com/docs/en/mcp)):
 
@@ -275,3 +306,7 @@ export const mcpServers: Record<string, Mcp.ServerConfig> = {
 ```
 
 Claude Code servers belong in `plugin.json` and not in a root `.mcp.json`, which Claude Code would also load as project config whenever this repository is open.
+
+## License
+
+[MIT](LICENSE). Some parts are adapted from other projects under their own licenses: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
