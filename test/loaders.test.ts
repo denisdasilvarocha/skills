@@ -31,7 +31,7 @@ test("both harnesses define the same MCP servers", async () => {
   assert.deepEqual(Object.keys(mcpServers).sort(), Object.keys(manifest.mcpServers).sort())
 })
 
-const writeTools = ["Edit", "Write", "NotebookEdit", "Bash", "PowerShell", "Agent"]
+const writeTools = ["Edit", "Write", "NotebookEdit", "PowerShell", "Agent"]
 
 for (const name of ["scout", "researcher"]) {
   test(`${name} is read-only in both harnesses`, async () => {
@@ -39,11 +39,13 @@ for (const name of ["scout", "researcher"]) {
     const tools: string[] = Array.isArray(data.tools) ? data.tools : data.tools.split(", ")
     assert.ok(tools.length)
     assert.deepEqual(tools.filter((tool) => writeTools.includes(tool)), [])
+    assert.equal(tools.includes("Bash"), name === "researcher")
 
     const agent = (await readAgents(root)).find((agent) => agent.name === name)
     assert.deepEqual(agent?.permissions[0], { action: "*", resource: "*", effect: "deny" })
     const allowed = agent.permissions.filter(({ effect }) => effect !== "deny").map(({ action }) => action)
-    assert.deepEqual(allowed.filter((action) => ["*", "edit", "shell", "execute", "subagent"].includes(action)), [])
+    assert.deepEqual(allowed.filter((action) => ["*", "edit", "execute", "subagent"].includes(action)), [])
+    assert.equal(allowed.includes("shell"), name === "researcher")
   })
 
   test(`${name} runs on its pinned model and effort in both harnesses`, async () => {
@@ -65,4 +67,15 @@ test("researcher can use the same MCP tools in both harnesses", async () => {
     .filter((action: string) => servers.some((server) => action.startsWith(`${server}_`)))
   assert.ok(claude.length)
   assert.deepEqual(opencode.sort(), claude.sort())
+})
+
+test("researcher can run only read-only gh commands in OpenCode", async () => {
+  const researcher = (await readAgents(root)).find(({ name }) => name === "researcher")
+  assert.ok(researcher)
+  const rules = researcher.permissions.filter(({ action }) => action === "shell")
+  const allowed = rules.filter(({ effect }) => effect === "allow").map(({ resource }) => resource)
+  assert.ok(allowed.length)
+  for (const resource of allowed)
+    assert.match(resource, /^gh (--help|(help|search|(release|issue) (list|view)|pr (list|view|diff|checks)|repo (list|view|read-dir)) \*)$/)
+  assert.deepEqual(rules.at(-1), { action: "shell", resource: "*>*", effect: "deny" })
 })

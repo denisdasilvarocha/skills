@@ -33,7 +33,7 @@ Then sign in to the [MCP servers](#mcp-servers).
 
 - 15 [skills](#skills) for commits, branches, pull requests, READMEs, dependency upgrades and more
 - 2 read-only [agents](#agents), launched without being asked
-- 4 [MCP servers](#mcp-servers): `context7`, `exa`, `github`, `icloud`
+- 3 [MCP servers](#mcp-servers): `context7`, `exa`, `icloud`
 - Same skill and agent files in both harnesses
 
 ## Install from a local clone
@@ -120,10 +120,10 @@ These run only when you invoke them:
 
 The main agent launches both without being asked:
 
-| Agent                                | Finds                            | Sources                                                      |
-| ------------------------------------ | -------------------------------- | ------------------------------------------------------------ |
-| [`scout`](agents/scout.md)           | Files, code and project context  | Read, grep, glob                                             |
-| [`researcher`](agents/researcher.md) | Docs, versions and current facts | Context7, Exa and GitHub, then built-in web search and fetch |
+| Agent                                | Finds                            | Sources                                                                       |
+| ------------------------------------ | -------------------------------- | ----------------------------------------------------------------------------- |
+| [`scout`](agents/scout.md)           | Files, code and project context  | Read, grep, glob                                                              |
+| [`researcher`](agents/researcher.md) | Docs, versions and current facts | Context7, Exa and read-only `gh` commands, then built-in web search and fetch |
 
 [`instructions/delegation.md`](instructions/delegation.md) tells it when to do so.
 
@@ -131,29 +131,29 @@ The main agent launches both without being asked:
 
 | Setting                                  | Default                                | Description                                                                                   |
 | ---------------------------------------- | -------------------------------------- | --------------------------------------------------------------------------------------------- |
-| `GITHUB_PERSONAL_ACCESS_TOKEN`           | None                                   | Environment variable with the token for the `github` MCP server                               |
 | `agents.<name>.model` in `opencode.json` | `opencode-go/deepseek-v4.1-flash#high` | OpenCode model for `scout` or `researcher`. Change it if you have no OpenCode Go subscription |
 | `model`, `effort` in [`agents/`](agents) | `haiku`, `low`                         | Claude Code model and effort for `scout` and `researcher`                                     |
 
 ### MCP servers
 
-| Server                                                  | Transport | Setup                                                                                                                   |
-| ------------------------------------------------------- | --------- | ----------------------------------------------------------------------------------------------------------------------- |
-| [`context7`](https://context7.com/docs/howto/oauth)     | Remote    | Sign in with OAuth                                                                                                      |
-| [`exa`](https://exa.ai/docs/get-started/exa-mcp)        | Remote    | Sign in with OAuth                                                                                                      |
-| [`github`](https://github.com/github/github-mcp-server) | Remote    | Set `GITHUB_PERSONAL_ACCESS_TOKEN` to a [personal access token](https://github.com/settings/personal-access-tokens/new) |
-| `icloud`                                                | Local     | Put `icloud-headless-mcp` on `PATH`, then run its `app-password` and `login` commands                                   |
+| Server                                              | Transport | Setup                                                                                 |
+| --------------------------------------------------- | --------- | ------------------------------------------------------------------------------------- |
+| [`context7`](https://context7.com/docs/howto/oauth) | Remote    | Sign in with OAuth                                                                    |
+| [`exa`](https://exa.ai/docs/get-started/exa-mcp)    | Remote    | Sign in with OAuth                                                                    |
+| `icloud`                                            | Local     | Put `icloud-headless-mcp` on `PATH`, then run its `app-password` and `login` commands |
 
 To sign in, run `/mcp` in Claude Code or `/mcps` in OpenCode and select the server.
-
-GitHub's hosted server accepts OAuth only from clients with their own registered GitHub app, so it uses a token here.
 
 > [!WARNING]
 > `icloud` runs with `--access write`: agents can change your mail, calendar, contacts, notes, reminders and files. To prevent that, use `--access read` in both [`plugin.json`](.claude-plugin/plugin.json) and [`src/mcp-servers.ts`](src/mcp-servers.ts).
 
+### GitHub
+
+`researcher` uses the [GitHub CLI](https://cli.github.com). Install `gh` and sign in with `gh auth login`. It is told to run only commands that read, such as `gh search` and `gh release view`. OpenCode enforces that; Claude Code gives it all of Bash, under your own permission rules.
+
 ### Let `researcher` work without prompts
 
-Claude Code asks before it uses web and MCP tools, and a plugin cannot grant them. Add this to `~/.claude/settings.json`. The rules apply to the whole session. The `github` rules cover only read tools:
+Claude Code asks before it uses web and MCP tools and may ask before `gh` commands, and a plugin cannot grant them. Add this to `~/.claude/settings.json`. The rules apply to the whole session:
 
 ```json
 {
@@ -163,11 +163,20 @@ Claude Code asks before it uses web and MCP tools, and a plugin cannot grant the
       "WebFetch",
       "mcp__plugin_dreams_context7__*",
       "mcp__plugin_dreams_exa__*",
-      "mcp__plugin_dreams_github__get_*",
-      "mcp__plugin_dreams_github__list_*",
-      "mcp__plugin_dreams_github__search_*",
-      "mcp__plugin_dreams_github__issue_read",
-      "mcp__plugin_dreams_github__pull_request_read"
+      "Bash(gh --help)",
+      "Bash(gh help *)",
+      "Bash(gh search *)",
+      "Bash(gh release list *)",
+      "Bash(gh release view *)",
+      "Bash(gh issue list *)",
+      "Bash(gh issue view *)",
+      "Bash(gh pr list *)",
+      "Bash(gh pr view *)",
+      "Bash(gh pr diff *)",
+      "Bash(gh pr checks *)",
+      "Bash(gh repo list *)",
+      "Bash(gh repo view *)",
+      "Bash(gh repo read-dir *)"
     ]
   }
 }

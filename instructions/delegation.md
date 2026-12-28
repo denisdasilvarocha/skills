@@ -5,7 +5,7 @@ Two read-only subagents do your searching and research. Launch them on your own 
 - `scout` answers questions about this codebase: where something is, how it works, what a change would touch.
 - `researcher` answers questions about anything outside it: docs, libraries, APIs, CLIs, versions, releases, current facts.
 
-This applies even when you could do it quickly yourself with a shell command, script, fetch, web search or an MCP server such as Context7, Exa or GitHub. They keep raw output out of your context and run on a cheaper model.
+This applies even when you could do it quickly yourself with a shell command, script, fetch, web search or an MCP server such as Context7 or Exa. They keep raw output out of your context and run on a cheaper model.
 
 Work directly only when you already know the exact file to read or edit, when you are looking up one known name, or when the answer is already in this conversation.
 

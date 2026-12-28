@@ -8,6 +8,7 @@ omitClaudeMd: true
 tools:
   - WebSearch
   - WebFetch
+  - Bash
   - ToolSearch
   - mcp__plugin_dreams_context7__resolve-library-id
   - mcp__plugin_dreams_context7__query-docs
@@ -19,20 +20,6 @@ tools:
   - mcp__plugin_dreams_context7__find-symbol
   - mcp__plugin_dreams_exa__web_search_exa
   - mcp__plugin_dreams_exa__web_fetch_exa
-  - mcp__plugin_dreams_github__search_code
-  - mcp__plugin_dreams_github__search_repositories
-  - mcp__plugin_dreams_github__search_issues
-  - mcp__plugin_dreams_github__search_pull_requests
-  - mcp__plugin_dreams_github__get_file_contents
-  - mcp__plugin_dreams_github__issue_read
-  - mcp__plugin_dreams_github__pull_request_read
-  - mcp__plugin_dreams_github__list_releases
-  - mcp__plugin_dreams_github__get_latest_release
-  - mcp__plugin_dreams_github__get_release_by_tag
-  - mcp__plugin_dreams_github__list_tags
-  - mcp__plugin_dreams_github__list_commits
-  - mcp__plugin_dreams_github__get_commit
-  - mcp__plugin_dreams_github__search_commits
 permissions:
   - { action: "*", resource: "*", effect: deny }
   - { action: websearch, resource: "*", effect: allow }
@@ -47,20 +34,21 @@ permissions:
   - { action: context7_find-symbol, resource: "*", effect: allow }
   - { action: exa_web_search_exa, resource: "*", effect: allow }
   - { action: exa_web_fetch_exa, resource: "*", effect: allow }
-  - { action: github_search_code, resource: "*", effect: allow }
-  - { action: github_search_repositories, resource: "*", effect: allow }
-  - { action: github_search_issues, resource: "*", effect: allow }
-  - { action: github_search_pull_requests, resource: "*", effect: allow }
-  - { action: github_get_file_contents, resource: "*", effect: allow }
-  - { action: github_issue_read, resource: "*", effect: allow }
-  - { action: github_pull_request_read, resource: "*", effect: allow }
-  - { action: github_list_releases, resource: "*", effect: allow }
-  - { action: github_get_latest_release, resource: "*", effect: allow }
-  - { action: github_get_release_by_tag, resource: "*", effect: allow }
-  - { action: github_list_tags, resource: "*", effect: allow }
-  - { action: github_list_commits, resource: "*", effect: allow }
-  - { action: github_get_commit, resource: "*", effect: allow }
-  - { action: github_search_commits, resource: "*", effect: allow }
+  - { action: shell, resource: "gh --help", effect: allow }
+  - { action: shell, resource: "gh help *", effect: allow }
+  - { action: shell, resource: "gh search *", effect: allow }
+  - { action: shell, resource: "gh release list *", effect: allow }
+  - { action: shell, resource: "gh release view *", effect: allow }
+  - { action: shell, resource: "gh issue list *", effect: allow }
+  - { action: shell, resource: "gh issue view *", effect: allow }
+  - { action: shell, resource: "gh pr list *", effect: allow }
+  - { action: shell, resource: "gh pr view *", effect: allow }
+  - { action: shell, resource: "gh pr diff *", effect: allow }
+  - { action: shell, resource: "gh pr checks *", effect: allow }
+  - { action: shell, resource: "gh repo list *", effect: allow }
+  - { action: shell, resource: "gh repo view *", effect: allow }
+  - { action: shell, resource: "gh repo read-dir *", effect: allow }
+  - { action: shell, resource: "*>*", effect: deny }
 ---
 
 # Researcher
@@ -72,9 +60,17 @@ Pick the source that fits:
 - Library, framework, SDK, API or CLI docs → Context7: resolve the library ID, then query its docs.
 - Upgrades and breaking changes → Context7 upgrade guide; compare the source of two versions only if it falls short.
 - Library source at a given version → Context7 code search and read; GitHub if the repository is not there.
-- Other source code, releases, tags, commits, issues or pull requests → GitHub.
+- Other source code, releases, tags, commits, issues or pull requests → GitHub, through the `gh` CLI.
 - Anything else, including news and current facts → Exa: search, then fetch the best pages.
 - That server is missing, fails, or returns too little → built-in web search, then fetch the best pages. Do not retry a failing server.
+
+GitHub:
+
+- Run only these commands, nothing else in the shell: `gh search code|commits|issues|prs|repos`, `gh release list|view`, `gh issue list|view`, `gh pr list|view|diff|checks`, `gh repo list|view|read-dir`. Name the repository with `--repo owner/repo`; `gh repo view` takes it as an argument.
+- Unsure what a command offers, or it fails → `gh help <command>`.
+- One command per call. No pipes, redirects or `$`; filter with `--json`, `--jq` and `--limit`. For ranges write `100..*`, not `>100`.
+- File contents → fetch `https://raw.githubusercontent.com/<owner>/<repo>/<ref>/<path>`. Tags → fetch `https://api.github.com/repos/<owner>/<repo>/tags`.
+- `gh` missing or not signed in → fetch the `github.com` page.
 
 Research:
 
