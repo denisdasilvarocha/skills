@@ -204,7 +204,7 @@ How each harness loads the files:
 > [!IMPORTANT]
 > Keep `package-lock.json` committed: Claude Code installs the plugin's dependencies only with an npm or Bun lockfile.
 
-To release, raise `version` in both `.claude-plugin/plugin.json` and `package.json`. Claude Code users get updates only when it changes.
+To release, set the same `version` in `.claude-plugin/plugin.json`, `package.json` and `package-lock.json`. Claude Code users get updates only when it changes.
 
 ## Contributing
 
