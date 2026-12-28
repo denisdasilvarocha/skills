@@ -31,7 +31,7 @@ Then sign in to the [MCP servers](#mcp-servers).
 
 ## Features
 
-- 15 [skills](#skills) for commits, branches, READMEs, reviews, dependency upgrades and more
+- 14 [skills](#skills) for commits, branches, READMEs, dependency upgrades and more
 - 2 read-only [agents](#agents), launched without being asked
 - 4 [MCP servers](#mcp-servers): `context7`, `exa`, `github`, `icloud`
 - Same skill and agent files in both harnesses
@@ -110,10 +110,9 @@ These run only when you invoke them:
 | [`de-guardrail`](skills/de-guardrail/SKILL.md)                       | Reword a prompt or document that triggers AI safety guardrails, same meaning |
 | [`improve-instructions`](skills/improve-instructions/SKILL.md)       | Write and shorten prompts and instructions                                   |
 | [`maintain-project`](skills/maintain-project/SKILL.md)               | Retrospective and maintenance pass on a project                              |
-| [`review`](skills/review/SKILL.md)                                   | Review a PR, branch, commit or path, and fix bugs                            |
 
 ```text
-/dreams-agents-plugin:review PR #10 report-only
+/dreams-agents-plugin:create-scaffold-project Rust MCP server with rmcp and mise
 ```
 
 ### Agents

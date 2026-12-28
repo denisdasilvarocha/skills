@@ -23,7 +23,7 @@ test("loads every skill directory under its own name", async () => {
 test("disable-model-invocation turns off autoinvoke", async () => {
   const skills = await readSkills(root)
   assert.equal(skills.find(({ id }) => id === "create-commit")?.autoinvoke, true)
-  assert.equal(skills.find(({ id }) => id === "review")?.autoinvoke, false)
+  assert.equal(skills.find(({ id }) => id === "maintain-project")?.autoinvoke, false)
 })
 
 test("both harnesses define the same MCP servers", async () => {
