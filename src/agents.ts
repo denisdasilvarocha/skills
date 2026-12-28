@@ -1,7 +1,7 @@
 import { glob, readFile } from "node:fs/promises"
 import path from "node:path"
 import matter from "gray-matter"
-import * as z from "zod/v4"
+import * as z from "zod"
 
 const Frontmatter = z.object({
   name: z.string(),
