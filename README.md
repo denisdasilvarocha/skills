@@ -72,4 +72,4 @@ opencode plugin add github:denisdasilvarocha/skills#main
 
 ## License
 
-[MIT](LICENSE). Adapted from other projects: `create-skill` from [openai/skills](https://github.com/openai/skills) (Apache-2.0), `create-interview` from [mattpocock/skills](https://github.com/mattpocock/skills) (MIT), and the response style from [i-have-adhd](https://github.com/ayghri/i-have-adhd) (MIT).
+[MIT](LICENSE).
