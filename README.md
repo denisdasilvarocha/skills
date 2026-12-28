@@ -89,28 +89,28 @@ dreams  local    /absolute/path/to/dreams-agents-plugin
 
 The agent loads these itself when a task matches:
 
-| Skill                                                    | Use                                                |
-| -------------------------------------------------------- | -------------------------------------------------- |
-| [`create-branch`](skills/create-branch/SKILL.md)         | Before the first file change on `main` or `master` |
-| [`create-commit`](skills/create-commit/SKILL.md)         | Before the first commit or push                    |
-| [`create-pr`](skills/create-pr/SKILL.md)                 | Clean up, check and open a pull request            |
-| [`create-readme`](skills/create-readme/SKILL.md)         | Create, edit or review a README                    |
-| [`create-skill`](skills/create-skill/SKILL.md)           | Create, edit or review a skill                     |
-| [`find-project-name`](skills/find-project-name/SKILL.md) | Name a project, app, library, CLI or repository    |
-| [`oxc`](skills/oxc/SKILL.md)                             | Oxlint, Oxfmt and other Oxc tools                  |
-| [`upgrade-deps`](skills/upgrade-deps/SKILL.md)           | Upgrade dependencies, breaking versions included   |
-| [`vite-plus`](skills/vite-plus/SKILL.md)                 | `vp` and `vpx` in Vite+ projects                   |
+| Skill                                                     | Use                                                |
+| --------------------------------------------------------- | -------------------------------------------------- |
+| [`create-branch`](skills/create-branch/README.md)         | Before the first file change on `main` or `master` |
+| [`create-commit`](skills/create-commit/README.md)         | Before the first commit or push                    |
+| [`create-pr`](skills/create-pr/README.md)                 | Clean up, check and open a pull request            |
+| [`create-readme`](skills/create-readme/README.md)         | Create, edit or review a README                    |
+| [`create-skill`](skills/create-skill/README.md)           | Create, edit or review a skill                     |
+| [`find-project-name`](skills/find-project-name/README.md) | Name a project, app, library, CLI or repository    |
+| [`oxc`](skills/oxc/README.md)                             | Oxlint, Oxfmt and other Oxc tools                  |
+| [`upgrade-deps`](skills/upgrade-deps/README.md)           | Upgrade dependencies, breaking versions included   |
+| [`vite-plus`](skills/vite-plus/README.md)                 | `vp` and `vpx` in Vite+ projects                   |
 
 These run only when you invoke them:
 
-| Skill                                                                | Use                                                                          |
-| -------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
-| [`create-agents-md`](skills/create-agents-md/SKILL.md)               | Create or edit `AGENTS.md`, `CLAUDE.md` or agent rules                       |
-| [`create-interview`](skills/create-interview/SKILL.md)               | Settle every open decision in an idea or plan                                |
-| [`create-scaffold-project`](skills/create-scaffold-project/SKILL.md) | Scaffold a working starter for a purpose and stack                           |
-| [`de-guardrail`](skills/de-guardrail/SKILL.md)                       | Reword a prompt or document that triggers AI safety guardrails, same meaning |
-| [`improve-instructions`](skills/improve-instructions/SKILL.md)       | Write and shorten prompts and instructions                                   |
-| [`maintain-project`](skills/maintain-project/SKILL.md)               | Retrospective and maintenance pass on a project                              |
+| Skill                                                                 | Use                                                                          |
+| --------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
+| [`create-agents-md`](skills/create-agents-md/README.md)               | Create or edit `AGENTS.md`, `CLAUDE.md` or agent rules                       |
+| [`create-interview`](skills/create-interview/README.md)               | Settle every open decision in an idea or plan                                |
+| [`create-scaffold-project`](skills/create-scaffold-project/README.md) | Scaffold a working starter for a purpose and stack                           |
+| [`de-guardrail`](skills/de-guardrail/README.md)                       | Reword a prompt or document that triggers AI safety guardrails, same meaning |
+| [`improve-instructions`](skills/improve-instructions/README.md)       | Write and shorten prompts and instructions                                   |
+| [`maintain-project`](skills/maintain-project/README.md)               | Retrospective and maintenance pass on a project                              |
 
 ```text
 /dreams:create-scaffold-project Rust MCP server with rmcp and mise
@@ -220,7 +220,7 @@ To release, raise `version` in both `.claude-plugin/plugin.json` and `package.js
 
 ### Add a skill
 
-Create `skills/<name>/SKILL.md` with `name` and `description`.
+Create `skills/<name>/SKILL.md` with `name` and `description`, and a short `skills/<name>/README.md` with its usage and examples.
 
 ### Add an agent
 
