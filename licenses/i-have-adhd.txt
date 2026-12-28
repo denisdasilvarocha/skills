@@ -1,20 +1,5 @@
-# Third-party notices
+instructions/adhd.md is copied from https://github.com/ayghri/i-have-adhd
 
-Everything here is MIT licensed (see [LICENSE](LICENSE)), except these adapted parts, which keep their own license.
-
-## create-skill
-
-[`skills/create-skill`](skills/create-skill) is adapted from `skill-creator` in [openai/skills](https://github.com/openai/skills/tree/main/skills/.system/skill-creator). Modified: instructions rewritten and scripts changed. Apache License 2.0: [LICENSE.txt](skills/create-skill/LICENSE.txt).
-
-## create-interview
-
-[`skills/create-interview`](skills/create-interview) is adapted from `grilling` in [mattpocock/skills](https://github.com/mattpocock/skills/tree/main/skills/productivity/grilling). MIT License: [LICENSE.txt](skills/create-interview/LICENSE.txt).
-
-## ADHD response style
-
-[`instructions/adhd.md`](instructions/adhd.md) is copied from [ayghri/i-have-adhd](https://github.com/ayghri/i-have-adhd).
-
-```text
 MIT License
 
 Copyright (c) 2026 Ayoub Ghriss
@@ -36,4 +21,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-```

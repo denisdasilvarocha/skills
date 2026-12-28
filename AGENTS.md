@@ -21,11 +21,11 @@ One plugin for two harnesses, Claude Code and OpenCode v2. Most mistakes here co
 - **MCP servers**: `.claude-plugin/plugin.json` and `src/mcp-servers.ts`. Tests compare names only, so check URLs, args and headers yourself. Do not add a root `.mcp.json`: Claude Code would also load it as this repo's project config.
 - **Agent access**: `tools` applies only to Claude Code, `permissions` only to OpenCode. An agent with only one is unrestricted in the other. Put the `*` deny first in `permissions`, then the allows.
 - **MCP tool names in agents**: `mcp__plugin_dreams_<server>__<tool>` in `tools`, `<server>_<tool>` in `permissions`.
-- **`researcher` shell access**: OpenCode enforces the `shell` rules in `agents/researcher.md`. Claude Code ignores command patterns in `tools`, so there only the prompt limits it. Keep the rules, the prompt and the README allow list the same, and add only commands with no flag that writes.
+- **`researcher` shell access**: OpenCode enforces the `shell` rules in `agents/researcher.md`. Claude Code ignores command patterns in `tools`, so there only the prompt limits it. Keep the rules and the prompt the same, and add only commands with no flag that writes.
 - **Agent models**: `model` and `effort` for Claude Code, `opencode-model` (`provider/model#effort`) for OpenCode. Tests pin the values for `scout` and `researcher`.
 - **New agents**: the read-only tests cover only `scout` and `researcher`. Add a new read-only agent to that list in `test/loaders.test.ts`.
-- **README**: update its skill count and tables when you add, remove or change a skill, agent or MCP server.
-- **Licenses**: `create-skill`, `create-interview` and `instructions/adhd.md` are adapted from other projects. Keep their `LICENSE.txt` files and `THIRD_PARTY_NOTICES.md`, and add an entry when you adapt something else.
+- **README**: it covers the skills; the plugins get only a short warning and the install commands. Update its tables when you add, remove or change a skill.
+- **Licenses**: `create-skill`, `create-interview` and `instructions/adhd.md` are adapted from other projects. Keep their `LICENSE.txt` files and `licenses/i-have-adhd.txt`, and add the license when you adapt something else.
 - **Skill READMEs**: every skill has a short `README.md` for users, with usage and examples. Update it when the skill's behavior changes. Do not link it from `SKILL.md`.
 
 ## Skills

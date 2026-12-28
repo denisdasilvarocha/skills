@@ -22,9 +22,9 @@
     ".": "./src/index.ts"
   },
   "files": [
-    "THIRD_PARTY_NOTICES.md",
     "agents",
     "instructions",
+    "licenses",
     "skills",
     "src"
   ],
