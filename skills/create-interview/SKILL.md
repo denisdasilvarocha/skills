@@ -2,7 +2,6 @@
 name: create-interview
 description: Interviews the user about an idea or plan until every open decision is settled, then captures or implements it.
 disable-model-invocation: true
-license: MIT. Adapted from mattpocock/skills.
 ---
 
 # Interview a plan

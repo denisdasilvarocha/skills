@@ -2,8 +2,6 @@
 """
 Skill Initializer - Creates a new skill from template
 
-Modified from https://github.com/openai/skills (Apache-2.0).
-
 Usage:
     init_skill.py <skill-name> --path <path> [--resources scripts,references,assets] [--examples]
 

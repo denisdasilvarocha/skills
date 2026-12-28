@@ -1,7 +1,6 @@
 ---
 name: create-skill
 description: Use before creating, editing, or reviewing a SKILL.md or skill description.
-license: Apache-2.0. Adapted from openai/skills.
 ---
 
 # Create Skill
