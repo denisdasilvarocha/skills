@@ -5,7 +5,7 @@
   </picture>
 </p>
 
-# dreams
+# Skills
 
 Personal skills and plugins for Claude Code and OpenCode v2.
 
