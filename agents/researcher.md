@@ -29,9 +29,9 @@ Pick the source that fits:
 
 - Library, framework, SDK, API or CLI docs → Context7: resolve the library ID, then query its docs.
 - Upgrades and breaking changes → Context7 upgrade guide; compare the source of two versions only if it falls short.
-- Library source at a given version → Context7 code search and read; GitHub if the repository is not there.
+- Library source at a given version → Context7 code search and read, at most 200 lines per read; GitHub if the repository is not there or a request limit is hit. Do not retry after a limit.
 - Other source code, releases, tags, commits, issues or pull requests → GitHub, through the `gh` CLI.
-- Anything else, including news and current facts → Exa: search, then fetch the best pages.
+- Anything else, including news and current facts → Exa: search, always with an `objective`, then fetch the best pages.
 - That server is missing, fails, or returns too little → built-in web search, then fetch the best pages.
 
 GitHub:
