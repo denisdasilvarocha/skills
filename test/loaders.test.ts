@@ -94,13 +94,9 @@ test("researcher can use the same MCP tools in both harnesses", async () => {
   assert.deepEqual(opencode.sort(), claude.sort())
 })
 
-test("researcher can run only read-only gh commands in OpenCode", async () => {
+test("researcher can run every gh command and nothing else in the shell in OpenCode", async () => {
   const researcher = (await readAgents(root)).find(({ name }) => name === "researcher")
   assert.ok(researcher)
   const rules = researcher.permissions.filter(({ action }) => action === "shell")
-  const allowed = rules.filter(({ effect }) => effect === "allow").map(({ resource }) => resource)
-  assert.ok(allowed.length)
-  for (const resource of allowed)
-    assert.match(resource, /^gh (--help|(help|search|(release|issue) (list|view)|pr (list|view|diff|checks)|repo (list|view|read-dir)) \*)$/)
-  assert.deepEqual(rules.at(-1), { action: "shell", resource: "*>*", effect: "deny" })
+  assert.deepEqual(rules, [{ action: "shell", resource: "gh *", effect: "allow" }])
 })
