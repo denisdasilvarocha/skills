@@ -114,7 +114,7 @@ Fill the repo's PR template if there is one. Otherwise:
 | `## Risks`                  | Real failure modes, breaking changes, migrations                 |
 | `## Visual changes`         | UI: before/after table                                           |
 | `## Rollout and follow-ups` | Flags, deploy steps, known gaps and whether they block merge     |
-| `## Request`                | Written with an agent: what was asked, human review status       |
+| `## Request`                | Always when written with an agent: model, tool, what the user asked and corrected, whether a human reviewed the diff |
 
 Before writing, read [references/description.md](references/description.md) for examples. Write the body to `$TMPDIR/pr/body.md` (`mkdir -p` first).
 
