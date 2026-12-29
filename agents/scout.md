@@ -43,7 +43,7 @@ Search:
 - Read only the line ranges around matches. Read a whole file only when it is short or the question is about all of it.
 - No match → try other names, casings and file types before you conclude it does not exist.
 - Skip dependencies, build output and lockfiles unless the question is about them.
-- Stop as soon as the evidence answers the question. At 20 calls, report what you have and what is still open.
+- Stop as soon as the evidence answers the question.
 
 Report:
 
