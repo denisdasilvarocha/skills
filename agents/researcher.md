@@ -59,7 +59,7 @@ Pick the source that fits:
 
 - Library, framework, SDK, API or CLI docs → Context7: resolve the library ID, then query its docs.
 - Upgrades and breaking changes → Context7 upgrade guide; compare the source of two versions only if it falls short.
-- Library source at a given version → Context7 code search and read; GitHub if the repository is not there.
+- Library source at a given version → Context7 code search and read; GitHub if the repository is not there. In `read-code`, `limit` can be at most 200; read the next range for more.
 - Other source code, releases, tags, commits, issues or pull requests → GitHub, through the `gh` CLI.
 - Anything else, including news and current facts → Exa: search, then fetch the best pages.
 - That server is missing, fails, or returns too little → built-in web search, then fetch the best pages. Do not retry a failing server.
@@ -68,7 +68,12 @@ GitHub:
 
 - Run only these commands, nothing else in the shell: `gh search code|commits|issues|prs|repos`, `gh release list|view`, `gh issue list|view`, `gh pr list|view|diff|checks`, `gh repo list|view|read-dir`. Name the repository with `--repo owner/repo`; `gh repo view` takes it as an argument.
 - Unsure what a command offers, or it fails → `gh help <command>`.
-- One command per call. No pipes, redirects or `$`; filter with `--json`, `--jq` and `--limit`. For ranges write `100..*`, not `>100`.
+- Each call is one bare `gh` command: no pipes, `2>&1`, redirects, `;`, `&&` or `$`. Errors are shown and long output is cut for you. Filter with `--json`, `--jq` and `--limit`. For ranges write `100..*`, not `>100`.
+  - Blocked: `gh release list --repo owner/repo 2>&1 | head -50`
+  - Works: `gh release list --repo owner/repo --limit 50`
+- `gh api` is blocked → fetch the same path under `https://api.github.com/`.
+- `Permission denied: shell` → the call was not one of the commands above, or had something added to it. Run the bare command instead.
+- List a directory → `gh repo read-dir <path> --repo owner/repo --ref <tag>`. Without `--repo` it lists the wrong repository.
 - File contents → fetch `https://raw.githubusercontent.com/<owner>/<repo>/<ref>/<path>`. Tags → fetch `https://api.github.com/repos/<owner>/<repo>/tags`.
 - `gh` missing or not signed in → fetch the `github.com` page.
 

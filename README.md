@@ -27,17 +27,18 @@ Works with every agent that [skills.sh](https://www.skills.sh/docs) supports. Up
 
 The agent loads these itself when a task matches:
 
-| Skill                                                     | Use                                                |
-| --------------------------------------------------------- | -------------------------------------------------- |
-| [`create-branch`](skills/create-branch/README.md)         | Before the first file change on `main` or `master` |
-| [`create-commit`](skills/create-commit/README.md)         | Before the first commit or push                    |
-| [`create-pr`](skills/create-pr/README.md)                 | Clean up, check and open a pull request            |
-| [`create-readme`](skills/create-readme/README.md)         | Create, edit or review a README                    |
-| [`create-skill`](skills/create-skill/README.md)           | Create, edit or review a skill                     |
-| [`find-project-name`](skills/find-project-name/README.md) | Name a project, app, library, CLI or repository    |
-| [`oxc`](skills/oxc/README.md)                             | Oxlint, Oxfmt and other Oxc tools                  |
-| [`upgrade-deps`](skills/upgrade-deps/README.md)           | Upgrade dependencies, breaking versions included   |
-| [`vite-plus`](skills/vite-plus/README.md)                 | `vp` and `vpx` in Vite+ projects                   |
+| Skill                                                           | Use                                                |
+| --------------------------------------------------------------- | -------------------------------------------------- |
+| [`create-branch`](skills/create-branch/README.md)               | Before the first file change on `main` or `master` |
+| [`create-commit`](skills/create-commit/README.md)               | Before the first commit or push                    |
+| [`create-pr`](skills/create-pr/README.md)                       | Clean up, check and open a pull request            |
+| [`create-readme`](skills/create-readme/README.md)               | Create, edit or review a README                    |
+| [`create-skill`](skills/create-skill/README.md)                 | Create, edit or review a skill                     |
+| [`dreams-retrospective`](skills/dreams-retrospective/README.md) | Improve this plugin from past agent sessions       |
+| [`find-project-name`](skills/find-project-name/README.md)       | Name a project, app, library, CLI or repository    |
+| [`oxc`](skills/oxc/README.md)                                   | Oxlint, Oxfmt and other Oxc tools                  |
+| [`upgrade-deps`](skills/upgrade-deps/README.md)                 | Upgrade dependencies, breaking versions included   |
+| [`vite-plus`](skills/vite-plus/README.md)                       | `vp` and `vpx` in Vite+ projects                   |
 
 These run only when you invoke them:
 
