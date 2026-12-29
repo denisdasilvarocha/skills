@@ -126,6 +126,13 @@ Before writing, read [references/description.md](references/description.md) for 
 
 ## 6. Create
 
+Right before the push, reread `git log --oneline "$target"..HEAD`. Review fixes and merged side branches pile up after section 3; fold them in as it describes:
+
+```text
+fix(upload): close gaps found in review → fixup of feat(upload): retry once with chunked transfer
+Merge upload retry, client half         → rebased away
+```
+
 ```bash
 git push -u origin HEAD
 gh pr create --base "${target#origin/}" --title "<title>" --body-file "$TMPDIR/pr/body.md"
