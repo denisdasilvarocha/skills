@@ -1,6 +1,7 @@
 ---
 name: dreams-retrospective
 description: Use before improving the dreams plugin or global agent instructions from past sessions (repeated errors, corrections, missed skills, token waste, speed, security).
+disable-model-invocation: true
 ---
 
 # Dreams Retrospective
@@ -55,16 +56,16 @@ Open a match before counting it: the skill, agent or rule may not have existed y
 
 ## Signals
 
-| Signal | Usual change |
-| --- | --- |
+| Signal                                                        | Usual change                                                             |
+| ------------------------------------------------------------- | ------------------------------------------------------------------------ |
 | Same error across sessions, or `next success` fixes the input | State the working form or limit where the agent reads it before the call |
-| User corrects or repeats the same thing | Fix the rule that allowed it; if two rules conflict, remove one |
-| Loaded rule or skill step still broken | Permission, script or test instead of stronger wording |
-| Same commands or script rebuilt each time | Ship it as a skill script |
-| Skill missed, late or loaded for the wrong task | Fix its description |
-| Skill never loaded and its task never came up | Propose making it manual-only or removing it |
-| Agent not launched for its kind of work | Fix its description or the delegation instructions |
-| Reference read on almost every load | Move it into `SKILL.md`; move rarely used sections out |
+| User corrects or repeats the same thing                       | Fix the rule that allowed it; if two rules conflict, remove one          |
+| Loaded rule or skill step still broken                        | Permission, script or test instead of stronger wording                   |
+| Same commands or script rebuilt each time                     | Ship it as a skill script                                                |
+| Skill missed, late or loaded for the wrong task               | Fix its description                                                      |
+| Skill never loaded and its task never came up                 | Propose making it manual-only or removing it                             |
+| Agent not launched for its kind of work                       | Fix its description or the delegation instructions                       |
+| Reference read on almost every load                           | Move it into `SKILL.md`; move rarely used sections out                   |
 
 ## Audit the Plugin
 
