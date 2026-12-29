@@ -68,12 +68,51 @@ def report_corrections(sessions, args):
         )
 
 
+def report_match(sessions, args):
+    pattern = re.compile(args.regex)
+    groups = collections.defaultdict(list)
+    for session in sessions:
+        used = [i for name, i in session.uses if name == args.needs]
+        hits = []
+        for index, event in enumerate(session.events):
+            text = f"{event.name} {event.text}".lstrip()
+            found = (
+                event.kind == args.kind and index not in used and pattern.search(text)
+            )
+            if found:
+                hits.append((index, text[max(0, found.end() - 80) : found.end() + 80]))
+        if not args.needs:
+            verdict = "matched"
+        elif not used:
+            verdict = "never used"
+        elif not hits:
+            verdict = "used without a match"
+        else:
+            verdict = "used first" if used[0] < hits[0][0] else "used too late"
+        if hits or used:
+            groups[verdict].append((session, hits, used))
+    print(
+        ", ".join(f"{len(rows)} {verdict}" for verdict, rows in groups.items())
+        or "no match"
+    )
+    for verdict, rows in groups.items():
+        print(
+            f"\n{verdict.upper()}: ref | agent | matches | loaded or launched at | around the first match"
+        )
+        for session, hits, used in rows[: args.limit]:
+            index, text = hits[0] if hits else (used[0], "")
+            uses = ",".join(map(str, used[:5])) or "-"
+            print(
+                f"{session.id}:{index} | {session.agent} | {len(hits)} | {uses} | {clean(text, 170)}"
+            )
+
+
 def report_agents(sessions, args):
     groups = collections.defaultdict(list)
     for session in sessions:
         groups[(session.harness, session.agent)].append(session)
     print(
-        "harness agent | runs | tokens/run: fresh, cached, output | calls/run | errors/run | compactions"
+        "harness agent | runs | tokens/run: fresh, cached, output | calls/run | errors/run | tool minutes/run | compactions"
     )
     for (harness, agent), runs in sorted(groups.items(), key=lambda g: -len(g[1]))[
         : args.limit
@@ -84,16 +123,22 @@ def report_agents(sessions, args):
         compactions = sum(e.kind == "compaction" for s in runs for e in s.events)
         print(
             f"{harness} {agent} | {count} | {fresh}, {total['cache_read'] // count}, {total['output'] // count}"
-            f" | {len(tools) / count:.1f} | {sum(bool(e.error) for e in tools) / count:.1f} | {compactions}"
+            f" | {len(tools) / count:.1f} | {sum(bool(e.error) for e in tools) / count:.1f} | {sum(e.seconds for e in tools) / count / 60:.1f} | {compactions}"
         )
-    sizes = collections.defaultdict(list)
+    calls = collections.defaultdict(list)
     for session in sessions:
         for event in session.events:
-            if event.size:
-                sizes[event.name].append(event.size // 4)
-    print("\ntool | calls | total output tokens | largest")
-    for name, values in sorted(sizes.items(), key=lambda s: -sum(s[1]))[: args.limit]:
-        print(f"{name} | {len(values)} | {sum(values)} | {max(values)}")
+            if event.kind == "tool":
+                calls[event.name].append(event)
+    print(
+        "\ntool | calls | total output tokens | largest | total minutes | slowest seconds"
+    )
+    ranked = sorted(calls.items(), key=lambda c: -sum(e.size for e in c[1]))
+    for name, events in ranked[: args.limit]:
+        sizes, seconds = [e.size // 4 for e in events], [e.seconds for e in events]
+        print(
+            f"{name} | {len(events)} | {sum(sizes)} | {max(sizes)} | {sum(seconds) / 60:.0f} | {max(seconds):.0f}"
+        )
 
 
 def tokens_of(path):
@@ -201,6 +246,15 @@ def main():
     )
     corrections.add_argument("--offset", type=int, default=0)
     corrections.set_defaults(run=report_corrections)
+    match = commands.add_parser(
+        "match",
+        parents=[common],
+        help="sessions with matching calls, and whether a skill or agent was used first",
+    )
+    match.add_argument("regex")
+    match.add_argument("--needs", help="skill or agent that should come first")
+    match.add_argument("--kind", choices=["tool", "assistant"], default="tool")
+    match.set_defaults(run=report_match)
     show = commands.add_parser("show", parents=[common], help="events around one ref")
     show.add_argument("ref")
     show.add_argument("--around", type=int, default=4)

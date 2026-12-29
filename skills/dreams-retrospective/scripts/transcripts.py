@@ -6,9 +6,12 @@ import sqlite3
 import sys
 import time
 from dataclasses import dataclass, field
+from datetime import datetime
 from pathlib import Path
 
 SELF = "dreams-retrospective"
+SKILL_TOOLS = {"skill"}
+LAUNCH_TOOLS = {"agent", "task", "subagent"}
 CLAUDE_ROOT = Path(os.environ.get("CLAUDE_CONFIG_DIR") or Path.home() / ".claude")
 DATA_HOME = Path(os.environ.get("XDG_DATA_HOME") or Path.home() / ".local/share")
 CONFIG_HOME = Path(os.environ.get("XDG_CONFIG_HOME") or Path.home() / ".config")
@@ -33,6 +36,7 @@ class Event:
     name: str = ""
     error: str = ""
     size: int = 0
+    seconds: float = 0
 
 
 @dataclass
@@ -46,6 +50,7 @@ class Session:
     tokens: collections.Counter = field(default_factory=collections.Counter)
     events: list = field(default_factory=list)
     skills: list = field(default_factory=list)
+    uses: list = field(default_factory=list)
 
 
 def clean(text, limit):
@@ -66,20 +71,27 @@ def skill_name(raw):
     return str(raw).strip().rsplit(":", 1)[-1]
 
 
+def add_skill(session, raw):
+    session.skills.append(skill_name(raw))
+    session.uses.append((skill_name(raw), len(session.events)))
+
+
 def add_user(session, text):
-    session.skills += [skill_name(n) for n in COMMAND.findall(text)]
+    for name in COMMAND.findall(text):
+        add_skill(session, name)
     text = COMMAND.sub("", INJECTED.sub("", text)).strip()
     if text:
         session.events.append(Event("user", text))
 
 
-def add_tool(session, name, tool_input, error, size):
-    if name.lower() == "skill" and not error:
-        session.skills.append(
-            skill_name(tool_input.get("id") or tool_input.get("skill") or "?")
-        )
+def add_tool(session, name, tool_input, error, size, seconds=0):
+    if name.lower() in SKILL_TOOLS and not error:
+        add_skill(session, tool_input.get("id") or tool_input.get("skill") or "?")
+    if name.lower() in LAUNCH_TOOLS and not error:
+        agent = tool_input.get("agent") or tool_input.get("subagent_type") or "general"
+        session.uses.append((skill_name(agent), len(session.events)))
     text = json.dumps(tool_input, ensure_ascii=False)
-    session.events.append(Event("tool", text, name, error, size))
+    session.events.append(Event("tool", text, name, error, size, seconds))
 
 
 def opencode_error(state):
@@ -136,12 +148,11 @@ def load_opencode(since):
             data = json.loads(data)
             if kind == "user":
                 for skill in data.get("skills") or []:
-                    session.skills.append(
-                        skill_name(
-                            skill.get("id") or skill.get("name")
-                            if isinstance(skill, dict)
-                            else skill
-                        )
+                    add_skill(
+                        session,
+                        skill.get("id") or skill.get("name")
+                        if isinstance(skill, dict)
+                        else skill,
                     )
                 add_user(session, data.get("text") or "")
             elif kind == "compaction":
@@ -155,6 +166,7 @@ def load_opencode(since):
                     elif part["type"] == "tool":
                         state = part.get("state") or {}
                         tool_input = state.get("input")
+                        timing = part.get("time") or {}
                         size = len(content_text(state.get("content")))
                         add_tool(
                             session,
@@ -162,6 +174,12 @@ def load_opencode(since):
                             tool_input if isinstance(tool_input, dict) else {},
                             opencode_error(state),
                             size,
+                            max(
+                                0,
+                                (timing.get("completed") or 0)
+                                - (timing.get("ran") or timing.get("completed") or 0),
+                            )
+                            / 1000,
                         )
                         for call in (state.get("metadata") or {}).get(
                             "toolCalls"
@@ -178,6 +196,11 @@ def load_opencode(since):
     return list(sessions.values())
 
 
+def timestamp(row):
+    raw = row.get("timestamp")
+    return datetime.fromisoformat(raw.rstrip("Z")).timestamp() if raw else 0
+
+
 def load_claude_file(path):
     is_child = "subagents" in path.parts
     parent = path.parts[path.parts.index("subagents") - 1] if is_child else ""
@@ -188,7 +211,7 @@ def load_claude_file(path):
         "subagent" if is_child else "main",
         updated=path.stat().st_mtime,
     )
-    calls, seen = {}, set()
+    calls, started, seen = {}, {}, set()
     with path.open(encoding="utf-8", errors="replace") as lines:
         for line in lines:
             try:
@@ -234,12 +257,16 @@ def load_claude_file(path):
                 elif block_type == "tool_use":
                     add_tool(session, block["name"], block.get("input") or {}, "", 0)
                     calls[block["id"]] = session.events[-1]
+                    started[block["id"]] = timestamp(row)
                 elif block_type == "tool_result" and block.get("tool_use_id") in calls:
                     event, output = (
                         calls[block["tool_use_id"]],
                         content_text(block.get("content")),
                     )
                     event.size = len(output)
+                    event.seconds = max(
+                        0, timestamp(row) - started[block["tool_use_id"]]
+                    )
                     event.error = (output or "error") if block.get("is_error") else ""
     return session
 
