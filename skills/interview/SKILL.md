@@ -1,10 +1,10 @@
 ---
-name: create-interview
+name: interview
 description: Interviews the user about an idea or plan until every open decision is settled, then captures or implements it.
 disable-model-invocation: true
 ---
 
-# Interview a plan
+# Interview
 
 Ask **every** question (follow-ups, confirmation, destination) through the harness's structured question tool.
 

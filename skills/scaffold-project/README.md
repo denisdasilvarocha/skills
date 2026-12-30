@@ -1,4 +1,4 @@
-# create-scaffold-project
+# scaffold-project
 
 Create a starter project that runs, does one real thing, and rejects bad code from the first commit.
 
@@ -7,14 +7,14 @@ Create a starter project that runs, does one real thing, and rejects bad code fr
 Runs only when you invoke it. Name the purpose and the stack:
 
 ```text
-/create-scaffold-project <purpose and stack>
+/scaffold-project <purpose and stack>
 ```
 
 ## Examples
 
 ```text
-/create-scaffold-project Rust MCP server with rmcp and mise
-/create-scaffold-project REST API for bookmarks with FastAPI and uv
+/scaffold-project Rust MCP server with rmcp and mise
+/scaffold-project REST API for bookmarks with FastAPI and uv
 ```
 
 The first one gives you:

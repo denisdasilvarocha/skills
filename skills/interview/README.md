@@ -1,4 +1,4 @@
-# create-interview
+# interview
 
 Get interviewed about an idea or plan until every open decision is settled, then turn the result into a spec or code.
 
@@ -7,14 +7,14 @@ Get interviewed about an idea or plan until every open decision is settled, then
 Runs only when you invoke it:
 
 ```text
-/create-interview <your idea>
+/interview <your idea>
 ```
 
 ## Examples
 
 ```text
-/create-interview group overdue-invoice reminders per customer
-/create-interview add CSV export to the billing page
+/interview group overdue-invoice reminders per customer
+/interview add CSV export to the billing page
 ```
 
 It looks up facts in the code and docs itself and asks you only for decisions, each with a recommendation:

@@ -1,10 +1,10 @@
 ---
-name: create-scaffold-project
+name: scaffold-project
 description: Scaffolds a working starter for a stated purpose and stack, with code quality enforced from the first commit.
 disable-model-invocation: true
 ---
 
-# Create a scaffold project
+# Scaffold a project
 
 Deliver a starter the user can build on immediately: it runs, does one real thing for its purpose, and rejects bad code from the first commit.
 
