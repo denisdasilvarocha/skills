@@ -103,10 +103,35 @@ def validate_skill(skill_path):
                 f"Description is too long ({len(description)} characters). Maximum is 1024 characters.",
             )
 
+    if skill_path.resolve().name != name:
+        return (
+            False,
+            f"Name '{name}' does not match its folder '{skill_path.resolve().name}'",
+        )
+
     body = content[match.end() :]
+    if any(
+        re.fullmatch(r"[ ]{0,3}\[TODO:[^\n]*\][ \t]*", line)
+        for line in unfenced_lines(body)
+    ):
+        return False, "Skill instructions contain an unfinished TODO placeholder"
+
+    for document in sorted(skill_path.rglob("*.md")):
+        for target in relative_links(document.read_text(encoding="utf-8")):
+            if not (document.parent / target).exists():
+                return (
+                    False,
+                    f"Broken link in {document.relative_to(skill_path)}: {target}",
+                )
+
+    return True, "Skill is valid!"
+
+
+def unfenced_lines(text):
+    """Yield the lines outside fenced code blocks"""
     fence_marker = None
     fence_length = 0
-    for line in body.splitlines():
+    for line in text.splitlines():
         fence = re.match(r"^[ \t]*(?:(?:[-+*]|\d+[.)])[ \t]+)?(`{3,}|~{3,})(.*)$", line)
         if fence:
             marker = fence.group(1)
@@ -120,21 +145,28 @@ def validate_skill(skill_path):
             ):
                 fence_marker = None
                 fence_length = 0
-            continue
+        elif fence_marker is None:
+            yield line
 
-        if fence_marker is None and re.fullmatch(
-            r"[ ]{0,3}\[TODO:[^\n]*\][ \t]*", line
-        ):
-            return False, "Skill instructions contain an unfinished TODO placeholder"
 
-    return True, "Skill is valid!"
+def relative_links(text):
+    """Yield the file part of relative Markdown links outside code"""
+    for line in unfenced_lines(text):
+        prose = re.sub(r"(`+).+?\1", "", line)
+        for target in re.findall(r"\]\(([^)\s]+)[^)]*\)", prose):
+            path = target.split("#")[0]
+            if path and not re.match(r"[a-z][a-z0-9+.-]*:|/", path, re.IGNORECASE):
+                yield path
 
 
 if __name__ == "__main__":
-    if len(sys.argv) != 2:
-        print("Usage: python quick_validate.py <skill_directory>")
+    if len(sys.argv) < 2:
+        print("Usage: python3 quick_validate.py <skill_directory>...")
         sys.exit(1)
 
-    valid, message = validate_skill(sys.argv[1])
-    print(message)
-    sys.exit(0 if valid else 1)
+    failed = False
+    for directory in sys.argv[1:]:
+        valid, message = validate_skill(directory)
+        print(f"{directory}: {message}")
+        failed = failed or not valid
+    sys.exit(1 if failed else 0)

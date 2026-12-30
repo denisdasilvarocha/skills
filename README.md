@@ -33,7 +33,7 @@ The agent loads these itself when a task matches:
 | [`create-commit`](skills/create-commit/README.md)         | Commits and pushes your changes              | Splits them into one small commit per change and leaves out secrets             |
 | [`create-pr`](skills/create-pr/README.md)                 | Opens a pull request that is easy to review  | Cleans up the branch, runs the checks, writes the description, fixes failing CI |
 | [`create-readme`](skills/create-readme/README.md)         | Writes or improves a README                  | Reads the project, puts examples first, tests the commands and links            |
-| [`create-skill`](skills/create-skill/README.md)           | Writes or improves a skill                   | Sets when it loads, cuts useless lines, validates the result                    |
+| [`create-skill`](skills/create-skill/README.md)           | Writes or improves a skill                   | Sets when it loads, cuts useless lines, tries it out                            |
 | [`find-project-name`](skills/find-project-name/README.md) | Finds a name for your project                | Suggests 8 short names and picks the best one                                   |
 | [`oxc`](skills/oxc/README.md)                             | Helps with Oxlint, Oxfmt and other Oxc tools | Reads the current official docs before acting                                   |
 | [`upgrade-deps`](skills/upgrade-deps/README.md)           | Upgrades your dependencies                   | Reads the changelogs, fixes your code, tests it, opens one PR                   |

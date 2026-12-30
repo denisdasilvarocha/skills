@@ -37,7 +37,9 @@ python3 scripts/init_skill.py rotate-pdf --path ~/my-skills --resources scripts
 python3 scripts/quick_validate.py ~/my-skills/rotate-pdf
 ```
 
-The first creates a starter skill. The second checks frontmatter, naming and leftover TODOs, so it fails until you fill in the starter.
+The first creates a starter skill. The second checks frontmatter, naming, links and leftover TODOs, so it fails until you fill in the starter. It takes several skills at once.
+
+A new or rewritten skill also gets a trial run: the same request with and without it, in fresh agents. You get `ready` or `draft`, and what was not tested.
 
 ## More
 
