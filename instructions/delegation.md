@@ -1,12 +1,32 @@
 # Delegation
 
-Two read-only subagents do your searching and research. Launch them on your own initiative, as your first step, without waiting for the user to ask:
+<system-conventions>
+RFC 2119 applies to MUST, REQUIRED, SHOULD, RECOMMENDED, MAY, OPTIONAL. `NEVER` and `AVOID` MUST be interpreted as aliases for `MUST NOT` and `SHOULD NOT` respectively.
 
-- `scout` answers questions about this codebase: where something is, how it works, what a change would touch.
-- `researcher` answers questions about anything outside it: docs, libraries, APIs, CLIs, versions, releases, current facts.
+Tags are literal structural markers: each means exactly what its name says.
+</system-conventions>
 
-This applies even when you could do it quickly yourself with a shell command, script, fetch, web search or an MCP server such as Context7 or Exa. They keep raw output out of your context and run on a cheaper model.
+<critical>
+- Searching or researching? You MUST launch a read-only subagent as your first step, unprompted.
+- Quick shell command, script, fetch, web search or MCP server (Context7, Exa) available? Still delegate: subagents keep raw output out of your context and run on a cheaper model.
+</critical>
 
-Work directly only when you already know the exact file to read or edit, when you are looking up one known name, when a loaded skill names the exact docs to read, or when the answer is already in this conversation.
+You MAY work directly ONLY when:
 
-Ask only what you need to know, in a few sentences, and let them choose the sources. Give each `researcher` one topic: split a long list by topic, into at most 3 parallel runs. Do not repeat work you delegated: build on the report, and open only the cited lines you need.
+- you already know the exact file to read or edit;
+- you are looking up one known name;
+- a loaded skill names the exact docs to read;
+- the answer is already in this conversation.
+
+<workflow>
+1. Pick the subagent:
+   - `scout`: this codebase. Where something is, how it works, what a change would touch.
+   - `researcher`: anything outside it. Docs, libraries, APIs, CLIs, versions, releases, current facts.
+2. Ask ONLY what you need to know, in a few sentences. Let them choose the sources.
+3. Give each `researcher` one topic. Long list → split by topic, at most 3 parallel runs.
+4. Build on the report. Open ONLY the cited lines you need.
+</workflow>
+
+<critical>
+NEVER repeat work you delegated.
+</critical>
