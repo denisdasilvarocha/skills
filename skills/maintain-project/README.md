@@ -32,11 +32,12 @@ It applies the fixes and reports in chat:
 
 ```text
 Fixed: removed 3 unused deps; split src/api.ts (612 → 3 files); pruned AGENTS.md 48 → 21 lines
-Rolled back: eslint 9 → 10, 14 lint errors without a quick fix
+Rolled back: merge of src/csv.ts and src/tsv.ts, 2 tests failed without a quick fix
+Major upgrades, not applied: eslint 9 → 10, drops .eslintrc, which this project uses
 Kept: branch feat/export has 2 unmerged commits
 ```
 
-It never commits, so you can review everything with `git diff`. Without tests or other checks in the project, it reports risky changes instead of applying them.
+It never commits, so you can review everything with `git diff`. Without tests or other checks in the project, it reports risky changes instead of applying them. Major upgrades are always reported, never applied.
 
 ## More
 

@@ -104,8 +104,9 @@ Fix everything found, one change at a time. Never commit.
 | Finding                                                                                     | Action                                                                                                                                             |
 | ------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Instructions, docs, leftovers, unused deps and commands, dead code, minor and patch updates | Apply.                                                                                                                                             |
-| Refactor (long file, duplication, complexity), major upgrade, caching or command change     | Apply, then run the targeted checks. Fails with no quick fix: roll back that one change and report it. Project has no checks: report, don't apply. |
+| Refactor (long file, duplication, complexity), caching or command change                    | Apply, then run the targeted checks. Fails with no quick fix: roll back that one change and report it. Project has no checks: report, don't apply. |
 | Branch or worktree with unmerged commits or uncommitted changes                             | Keep; report.                                                                                                                                      |
+| Major upgrade                                                                               | Report with its breaking changes; don't apply, even to fix a vulnerability.                                                                        |
 | Vulnerability with no fixed version                                                         | Report.                                                                                                                                            |
 | Learning that belongs outside the project, such as user-level instructions                  | Report as a suggestion.                                                                                                                            |
 
@@ -116,8 +117,9 @@ Run the project's own check commands unchanged: an ad-hoc variant can pass where
 In chat only; save no report file.
 
 ```text
-Fixed: removed 3 unused deps; split src/api.ts (612 → 3 files); vite 7 → 8; pruned AGENTS.md 48 → 21 lines
-Rolled back: eslint 9 → 10, 14 lint errors without a quick fix
+Fixed: removed 3 unused deps; split src/api.ts (612 → 3 files); pruned AGENTS.md 48 → 21 lines
+Rolled back: merge of src/csv.ts and src/tsv.ts, 2 tests failed without a quick fix
+Major upgrades, not applied: eslint 9 → 10, drops .eslintrc, which this project uses
 Kept: branch feat/export has 2 unmerged commits
 Not run: Rust dependency audit, install of cargo-audit declined
 Tools: knip, jscpd (web-researched); link check by script
