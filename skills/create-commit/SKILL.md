@@ -19,8 +19,8 @@ Preparing or updating a pull request: commit only the changes that belong to it,
 Stage whole files with `git add <path>`. Stage hunks non-interactively: write the file's diff to a patch, delete the hunks meant for later commits, apply to the index:
 
 ```bash
-git diff -- src/auth.ts > "$TMPDIR/auth.patch"
-git apply --cached --recount "$TMPDIR/auth.patch"
+git diff -- src/auth.ts > "${TMPDIR:-/tmp}/auth.patch"
+git apply --cached --recount "${TMPDIR:-/tmp}/auth.patch"
 git diff --cached -- src/auth.ts
 ```
 

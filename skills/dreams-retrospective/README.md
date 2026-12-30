@@ -10,7 +10,7 @@ Runs only when you invoke it. Start it from a clone of this repository:
 /dreams-retrospective
 ```
 
-It covers the last 30 days of Claude Code and OpenCode sessions from all your projects, whichever of the two you run it in and wherever you start it. To limit it to one project, name that project. Claude Code deletes transcripts after 30 days by default.
+It covers the last 30 days of Claude Code and OpenCode sessions from all your projects, whichever agent you run it in and wherever you start it. To limit it to one project, name that project. Claude Code deletes transcripts after 30 days by default.
 
 ## Examples
 

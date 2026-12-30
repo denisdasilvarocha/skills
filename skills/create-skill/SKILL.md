@@ -133,13 +133,15 @@ Bad:  PDF_Tools, my-helpful-skill-for-documents, misc
 
 ### Initialize
 
+`scripts/` here and under Validate is in this skill's directory, not the working directory.
+
 ```bash
-scripts/init_skill.py <skill-name> --path <output-directory> [--resources scripts,references,assets] [--examples]
+python3 scripts/init_skill.py <skill-name> --path <output-directory> [--resources scripts,references,assets] [--examples]
 ```
 
 ```bash
-scripts/init_skill.py my-skill --path <skills-directory>
-scripts/init_skill.py my-skill --path <skills-directory> --resources references
+python3 scripts/init_skill.py my-skill --path <skills-directory>
+python3 scripts/init_skill.py my-skill --path <skills-directory> --resources references
 ```
 
 Creates the directory and a concise `SKILL.md` starter; resource dirs and example files only when requested. Request only needed resources. Use `--examples` only when placeholders help; replace or remove them before finishing. Never re-initialize an existing skill.
@@ -168,7 +170,7 @@ Body: only what another agent instance needs to do the task well: outcome, non-o
 ### Validate and Iterate
 
 ```bash
-scripts/quick_validate.py <path/to/skill-folder>
+python3 scripts/quick_validate.py <path/to/skill-folder>
 ```
 
 Checks only frontmatter, naming, and leftover TODO placeholders. Also check:

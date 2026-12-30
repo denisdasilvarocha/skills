@@ -41,6 +41,7 @@ def validate_skill(skill_path):
         "name",
         "description",
         "license",
+        "compatibility",
         "allowed-tools",
         "metadata",
         "argument-hint",

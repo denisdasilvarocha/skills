@@ -10,6 +10,7 @@ Outcome: a reviewer understands the change from the description alone, and the b
 - Asked only to prepare: stop before the push and hand over the title and body.
 - Never merge or enable auto-merge unless asked.
 - Use whatever tooling reaches the repository host; `gh` commands below are examples.
+- Shell variables may not survive between commands: set `target` and `base` again where used. `TMPDIR` unset → `TMPDIR=/tmp`.
 
 ## 1. Scope
 

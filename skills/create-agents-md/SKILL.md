@@ -1,12 +1,12 @@
 ---
 name: create-agents-md
-description: Use before creating or editing AGENTS.md, CLAUDE.md, or agent rules.
+description: Writes or tidies a repository's root AGENTS.md, keeping only what an agent would otherwise get wrong.
 disable-model-invocation: true
 ---
 
 # Create AGENTS.md
 
-Write the repository-root `AGENTS.md`. Root only; no nested files, no `CLAUDE.md`.
+Write the repository-root `AGENTS.md`. Root only; no nested files, no agent-specific variants such as `CLAUDE.md`.
 
 **Line test:** keep a line only if an agent working without it would miss it or get it wrong. Every rule costs work on each task, so a true but useless line does harm.
 

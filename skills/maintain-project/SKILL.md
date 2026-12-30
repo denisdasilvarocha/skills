@@ -51,7 +51,7 @@ docs: no tool → one script that checks every link and path
 
 ## Detect
 
-Subagents available: fan out one explorer per topic, in parallel, each on the cheapest fast model the harness offers (e.g. `haiku`, `gpt-6-luna`), set explicitly. Otherwise run topics in sequence yourself, under the brief's rules. Explorers only report; only you change the project.
+Subagents available: fan out one explorer per topic, in parallel, each on the cheapest fast model available, set explicitly if you can choose it. Otherwise run topics in sequence yourself, under the brief's rules. Explorers only report; only you change the project.
 
 | Topic          | Find                                                                                                                                                                                                                                                                                       |
 | -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |

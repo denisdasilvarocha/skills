@@ -18,7 +18,7 @@ Never ask the user for a fact you could look up (files, code, tools, docs, web):
 
 1. Skim the file tree and root docs yourself.
 2. Scouts: one per independent area the idea touches (e.g. billing, email, admin UI), max 4, in parallel. An outside question (library docs, prior art, limits, pricing) is an area for a web scout. No code yet, or a few files: none, read them yourself.
-3. Dispatch scouts read-only, with a fresh context, in the background, on the cheapest fast model the harness offers (e.g. `haiku`, `gpt-6-luna`), set explicitly. No subagents: look it up yourself. Brief each with one area and the decisions its findings feed:
+3. Dispatch scouts read-only, with a fresh context, in the background if possible, on the cheapest fast model available, set explicitly if you can choose it. No subagents: look it up yourself. Brief each with one area and the decisions its findings feed:
 
    ```text
    Idea: group overdue-invoice reminders per customer.
