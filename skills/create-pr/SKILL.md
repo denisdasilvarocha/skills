@@ -159,4 +159,4 @@ Finally remove the temporary worktrees and body file, and the captures unless th
 
 ## Report
 
-PR link, check status, what was cleaned up, what was left out, open questions.
+First line: `ready`, `draft: <reason>` or `blocked: <reason>`, with the PR link. A check that didn't run or gave no clear result is not a pass: never `ready`. Then check status, what was cleaned up, what was left out, open questions.
