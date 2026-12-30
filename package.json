@@ -1,6 +1,6 @@
 {
   "name": "dreams",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "private": true,
   "description": "Skills, agents and MCP servers for Claude Code and OpenCode",
   "keywords": [
