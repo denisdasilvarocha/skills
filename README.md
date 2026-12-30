@@ -27,28 +27,28 @@ Works with every agent that [skills.sh](https://www.skills.sh/docs) supports. Up
 
 The agent loads these itself when a task matches:
 
-| Skill                                                           | Use                                                |
-| --------------------------------------------------------------- | -------------------------------------------------- |
-| [`create-branch`](skills/create-branch/README.md)               | Before the first file change on `main` or `master` |
-| [`create-commit`](skills/create-commit/README.md)               | Before the first commit or push                    |
-| [`create-pr`](skills/create-pr/README.md)                       | Clean up, check and open a pull request            |
-| [`create-readme`](skills/create-readme/README.md)               | Create, edit or review a README                    |
-| [`create-skill`](skills/create-skill/README.md)                 | Create, edit or review a skill                     |
-| [`dreams-retrospective`](skills/dreams-retrospective/README.md) | Improve this plugin from past agent sessions       |
-| [`find-project-name`](skills/find-project-name/README.md)       | Name a project, app, library, CLI or repository    |
-| [`oxc`](skills/oxc/README.md)                                   | Oxlint, Oxfmt and other Oxc tools                  |
-| [`upgrade-deps`](skills/upgrade-deps/README.md)                 | Upgrade dependencies, breaking versions included   |
-| [`vite-plus`](skills/vite-plus/README.md)                       | `vp` and `vpx` in Vite+ projects                   |
+| Skill                                                     | What it does                                 | How                                                                             |
+| --------------------------------------------------------- | -------------------------------------------- | ------------------------------------------------------------------------------- |
+| [`create-branch`](skills/create-branch/README.md)         | Keeps new work off `main`                    | Asks first, then creates a branch like `fix/42-header-overlap`                  |
+| [`create-commit`](skills/create-commit/README.md)         | Commits and pushes your changes              | Splits them into one small commit per change and leaves out secrets             |
+| [`create-pr`](skills/create-pr/README.md)                 | Opens a pull request that is easy to review  | Cleans up the branch, runs the checks, writes the description, fixes failing CI |
+| [`create-readme`](skills/create-readme/README.md)         | Writes or improves a README                  | Reads the project, puts examples first, tests the commands and links            |
+| [`create-skill`](skills/create-skill/README.md)           | Writes or improves a skill                   | Sets when it loads, cuts useless lines, validates the result                    |
+| [`find-project-name`](skills/find-project-name/README.md) | Finds a name for your project                | Suggests 8 short names and picks the best one                                   |
+| [`oxc`](skills/oxc/README.md)                             | Helps with Oxlint, Oxfmt and other Oxc tools | Reads the current official docs before acting                                   |
+| [`upgrade-deps`](skills/upgrade-deps/README.md)           | Upgrades your dependencies                   | Reads the changelogs, fixes your code, tests it, opens one PR                   |
+| [`vite-plus`](skills/vite-plus/README.md)                 | Helps with `vp` and `vpx`                    | Reads the current official docs before acting                                   |
 
 These run only when you invoke them:
 
-| Skill                                                                 | Use                                                    |
-| --------------------------------------------------------------------- | ------------------------------------------------------ |
-| [`create-agents-md`](skills/create-agents-md/README.md)               | Create or edit `AGENTS.md`, `CLAUDE.md` or agent rules |
-| [`create-interview`](skills/create-interview/README.md)               | Settle every open decision in an idea or plan          |
-| [`create-scaffold-project`](skills/create-scaffold-project/README.md) | Scaffold a working starter for a purpose and stack     |
-| [`improve-instructions`](skills/improve-instructions/README.md)       | Write and shorten prompts and instructions             |
-| [`maintain-project`](skills/maintain-project/README.md)               | Retrospective and maintenance pass on a project        |
+| Skill                                                                 | What it does                    | How                                                                            |
+| --------------------------------------------------------------------- | ------------------------------- | ------------------------------------------------------------------------------ |
+| [`create-agents-md`](skills/create-agents-md/README.md)               | Writes or trims `AGENTS.md`     | Keeps only what an agent would otherwise get wrong                             |
+| [`create-interview`](skills/create-interview/README.md)               | Turns an idea into a clear plan | Asks questions until nothing is open, then writes the spec or builds it        |
+| [`create-scaffold-project`](skills/create-scaffold-project/README.md) | Starts a new project            | Runs the official generator, then adds a real example, tests and strict checks |
+| [`dreams-retrospective`](skills/dreams-retrospective/README.md)       | Improves this plugin            | Finds repeated mistakes in sessions from all projects, fixes the ones you pick |
+| [`improve-instructions`](skills/improve-instructions/README.md)       | Writes or shortens a prompt     | Lists every rule first, then checks that none got lost                         |
+| [`maintain-project`](skills/maintain-project/README.md)               | Cleans up a project             | Finds dead code, old dependencies and stale docs, then fixes and tests them    |
 
 To start one yourself, type `/create-commit` in Claude Code or `@create-commit` in OpenCode.
 

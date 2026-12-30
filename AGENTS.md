@@ -24,7 +24,7 @@ One plugin for two harnesses, Claude Code and OpenCode v2. Most mistakes here co
 - **`researcher` shell access**: OpenCode enforces the `shell` rules in `agents/researcher.md`. Claude Code ignores command patterns in `tools`, so there only the prompt limits it. In both, `gh` can also write: only the prompt keeps it to reading.
 - **Agent models**: `model` and `effort` for Claude Code, `opencode-model` (`provider/model#effort`) for OpenCode. Tests pin the values for `scout` and `researcher`.
 - **New agents**: the read-only tests cover only `scout` and `researcher`. Add a new read-only agent to that list in `test/loaders.test.ts`.
-- **README**: it covers the skills; the plugins get only a short warning and the install commands. Update its tables when you add, remove or change a skill.
+- **README**: it covers the skills; the plugins get only a short warning and the install commands. Its tables say what each skill does and how, in a few simple words. Update them when you add, remove or change a skill.
 - **Skill READMEs**: every skill has a short `README.md` for users, with usage and examples. Update it when the skill's behavior changes. Do not link it from `SKILL.md`.
 
 ## Skills
