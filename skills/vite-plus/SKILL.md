@@ -1,6 +1,6 @@
 ---
 name: vite-plus
-description: Use before the first `vp` or `vpx` command or config edit in a Vite+ project (dependencies, dev server, checks, tests, builds, migration). Not for plain Vite.
+description: Use before editing Vite+ config, migrating to Vite+, or running a `vp` or `vpx` command other than the project's usual checks. Not for plain Vite.
 ---
 
 # Vite+

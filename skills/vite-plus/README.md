@@ -4,7 +4,7 @@ Point the agent to the current [Vite+](https://viteplus.dev) docs before it uses
 
 ## Usage
 
-The agent loads it by itself before its first `vp` or `vpx` command or config edit in a Vite+ project. To start it yourself:
+The agent loads it by itself before it edits Vite+ config, migrates a project, or runs a `vp` or `vpx` command other than the project's usual checks. To start it yourself:
 
 ```text
 /vite-plus <task>
