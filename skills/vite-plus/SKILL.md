@@ -32,6 +32,7 @@ For package-manager operations, use the package management guide to find the spe
 #### Migrate to Vite+
 
 - [Migration Rules](https://viteplus.dev/guide/migrate-rules.md)
+- [Migrate from Jest to `vp test`](https://viteplus.dev/guide/migrate-jest.md)
 - [Upgrade to Vitest 5](https://viteplus.dev/guide/vitest-v5.md)
 
 ### Project Toolchain
@@ -56,6 +57,7 @@ For package-manager operations, use the package management guide to find the spe
 #### Task Caching
 
 - [Automatic Data Tracking](https://viteplus.dev/guide/automatic-data-tracking.md)
+- [Remote Caching](https://viteplus.dev/guide/remote-caching.md)
 - [GitHub Actions Cache](https://viteplus.dev/guide/github-actions-cache.md)
 
 ### Global CLI
@@ -74,6 +76,7 @@ For package-manager operations, use the package management guide to find the spe
 ### Reference
 
 - [Troubleshooting](https://viteplus.dev/guide/troubleshooting.md)
+- [TLS and CA Certificates](https://viteplus.dev/guide/tls.md)
 
 ### Configuration
 
