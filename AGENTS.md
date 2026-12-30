@@ -5,10 +5,10 @@ One plugin for two harnesses, Claude Code and OpenCode v2. Most mistakes here co
 ## Commands
 
 - Check every change: `npm run typecheck`, `npm test`, `npm run validate`. There is no CI, linter or formatter.
-- `validate` needs the `claude` CLI. Missing icon and privacy URL notices are expected; only the final result counts.
+- `validate` needs the `claude` CLI, and PyYAML for the skill checks. Missing icon and privacy URL notices are expected; only the final result counts.
 - One test: `node --test --test-name-pattern="same MCP servers" test/loaders.test.ts`
 - Try it in Claude Code: `claude --plugin-dir .`
-- Check one skill: `python3 skills/create-skill/scripts/quick_validate.py skills/<name>` (needs PyYAML). It rejects unknown frontmatter keys; the tests do not.
+- Check one skill: `python3 skills/create-skill/scripts/quick_validate.py skills/<name>`. It rejects unknown frontmatter keys and broken links; the tests do not.
 
 ## How each harness loads files
 
@@ -18,13 +18,13 @@ One plugin for two harnesses, Claude Code and OpenCode v2. Most mistakes here co
 
 ## Keep in sync
 
-- **MCP servers**: `.claude-plugin/plugin.json` and `src/mcp-servers.ts`. Tests compare names only, so check URLs, args and headers yourself. Do not add a root `.mcp.json`: Claude Code would also load it as this repo's project config.
+- **MCP servers**: `.claude-plugin/plugin.json` and `src/mcp-servers.ts`. Do not add a root `.mcp.json`: Claude Code would also load it as this repo's project config.
 - **Agent access**: `tools` applies only to Claude Code, `permissions` only to OpenCode. An agent with only one is unrestricted in the other. Put the `*` deny first in `permissions`, then the allows.
 - **MCP tool names in agents**: `mcp__plugin_denisdasilvarocha_<server>__<tool>` in `tools`, `<server>_<tool>` in `permissions`. `*` as the tool grants the whole server.
 - **`researcher` shell access**: OpenCode enforces the `shell` rules in `agents/researcher.md`. Claude Code ignores command patterns in `tools`, so there only the prompt limits it. In both, `gh` can also write: only the prompt keeps it to reading.
-- **Agent models**: `model` and `effort` for Claude Code, `opencode-model` (`provider/model#effort`) for OpenCode. Tests pin the values for `scout` and `researcher`.
-- **New agents**: the read-only tests cover only `scout` and `researcher`. Add a new read-only agent to that list in `test/loaders.test.ts`.
-- **README**: it covers the skills; the plugins get only a short warning and the install commands. Its tables say what each skill does and how, in a few simple words. Update them when you add, remove or change a skill.
+- **Agent models**: `model` and `effort` for Claude Code, `opencode-model` (`provider/model#effort`) for OpenCode. Tests pin the values.
+- **New agents**: the tests require every agent to be read-only on the pinned model. Exempt one that must write in `test/loaders.test.ts`.
+- **README**: it covers the skills; the plugins get only a short warning and the install commands. Its tables say what each skill does and how, in a few simple words. Update them when you change a skill. The banner lists every skill too: edit `SKILLS` in `.github/banner/index.html`, then render it with `hyperframes render --format png-sequence -f 25 -o <frames>` and `img2webp -loop 0 -lossless -min_size -d 40 <frames>/*.png -o .github/assets/banner.webp`.
 - **Skill READMEs**: every skill has a short `README.md` for users, with usage and examples. Update it when the skill's behavior changes. Do not link it from `SKILL.md`.
 
 ## Skills

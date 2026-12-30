@@ -10,6 +10,7 @@ import { mcpServers } from "../src/mcp-servers.ts"
 import { readSkills } from "../src/skills.ts"
 
 const root = path.resolve(import.meta.dirname, "..")
+const manifest = JSON.parse(await readFile(path.join(root, ".claude-plugin/plugin.json"), "utf8"))
 
 test("loads every skill directory under its own name", async () => {
   const entries = await readdir(path.join(root, "skills"), { withFileTypes: true })
@@ -28,9 +29,13 @@ test("disable-model-invocation turns off autoinvoke", async () => {
   assert.equal(skills.find(({ id }) => id === "maintain-project")?.autoinvoke, false)
 })
 
-test("both harnesses define the same MCP servers", async () => {
-  const manifest = JSON.parse(await readFile(path.join(root, ".claude-plugin/plugin.json"), "utf8"))
-  assert.deepEqual(Object.keys(mcpServers).sort(), Object.keys(manifest.mcpServers).sort())
+test("both harnesses define the same MCP servers", () => {
+  type ClaudeServer = { type?: string; command?: string; args?: string[] }
+  const claude = Object.entries<ClaudeServer>(manifest.mcpServers).map(([name, { type, command, args = [], ...rest }]) => [
+    name,
+    command ? { type: "local", command: [command, ...args], ...rest } : { type: "remote", ...rest },
+  ])
+  assert.deepEqual(mcpServers, Object.fromEntries(claude))
 })
 
 test("both harnesses inject every instructions file into the main agent", async () => {
@@ -58,7 +63,7 @@ test("both harnesses inject every instructions file into the main agent", async 
 
 const writeTools = ["Edit", "Write", "NotebookEdit", "PowerShell", "Agent"]
 
-for (const name of ["scout", "researcher"]) {
+for (const { name } of await readAgents(root)) {
   test(`${name} is read-only in both harnesses`, async () => {
     const { data } = matter(await readFile(path.join(root, `agents/${name}.md`), "utf8"))
     const tools: string[] = Array.isArray(data.tools) ? data.tools : data.tools.split(", ")
@@ -100,3 +105,36 @@ test("researcher can run every gh command and nothing else in the shell in OpenC
   const rules = researcher.permissions.filter(({ action }) => action === "shell")
   assert.deepEqual(rules, [{ action: "shell", resource: "gh *", effect: "allow" }])
 })
+
+test("both manifests carry the same version", async () => {
+  const { version } = JSON.parse(await readFile(path.join(root, "package.json"), "utf8"))
+  assert.equal(manifest.version, version)
+})
+
+test("the README lists every skill under the way it loads", async () => {
+  const readme = await readFile(path.join(root, "README.md"), "utf8")
+  const [automatic, manual] = readme.split("These run only when you invoke them:")
+  assert.ok(manual)
+  const listed = (section: string) => [...section.matchAll(/^\| \[`([^`]+)`\]\(skills\/\1\/README\.md\)/gm)].map(([, name]) => name).sort()
+  const skills = await readSkills(root)
+  const named = (autoinvoke: boolean) => skills.filter((skill) => skill.autoinvoke === autoinvoke).map(({ id }) => id as string).sort()
+  assert.deepEqual(listed(automatic), named(true))
+  assert.deepEqual(listed(manual), named(false))
+})
+
+test("the banner shows every skill", async () => {
+  const banner = await readFile(path.join(root, ".github/banner/index.html"), "utf8")
+  const list = banner.match(/const SKILLS = \[([^\]]*)\]/)?.[1] ?? ""
+  const shown = [...list.matchAll(/"([^"]+)"/g)].map(([, name]) => name).sort()
+  assert.deepEqual(shown, (await readSkills(root)).map(({ id }) => id as string).sort())
+})
+
+for (const { id, description, autoinvoke } of await readSkills(root)) {
+  test(`${id} has a README and a description in the house style`, async () => {
+    const usage = await readFile(path.join(root, "skills", id, "README.md"), "utf8")
+    assert.ok(usage.includes(`/${id}`))
+    assert.ok(description)
+    assert.ok(description.length <= 160, `${description.length} characters`)
+    assert.equal(description.startsWith("Use before "), autoinvoke)
+  })
+}
