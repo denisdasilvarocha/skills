@@ -79,3 +79,7 @@ Repo already has one (`.github/assets/`, `docs/`, `assets/`, existing README ima
 
 - Run safe local commands from the README (build, test, `--help`, examples); fix the README when output differs. Never run publish, deploy, or global installs.
 - Check every relative link and image path exists.
+
+## Report
+
+What changed, commands run with their result, commands not run and why, facts only the user can confirm.
