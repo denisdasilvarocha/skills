@@ -85,17 +85,17 @@ Locate where the current harness stores session transcripts for this project. No
 - Take the newest sessions from the last 30 days, at most 20.
 - Never read a transcript whole: mine with search or a throwaway script.
 
-| Signal                                               | Learning                                     |
-| ---------------------------------------------------- | -------------------------------------------- |
-| Command failed, then retried in another form         | Put the working form in agent instructions   |
-| Same file or fact rediscovered across sessions       | One line in agent instructions               |
-| Huge output: full suite, full build, whole-file read | Targeted or quiet command                    |
-| Long or repeated identical command                   | Cache it or narrow it                        |
-| User corrected the agent, more than once             | Rule in agent instructions                   |
-| Instruction present, agent still got it wrong        | Rewrite or remove the instruction            |
-| Turns with the highest token use                     | Find the cause; fix it in the matching topic |
+| Signal                                               | Learning                                                                  |
+| ---------------------------------------------------- | ------------------------------------------------------------------------- |
+| Command failed, then retried in another form         | Put the working form in agent instructions                                |
+| Same file or fact rediscovered across sessions       | One line in agent instructions                                            |
+| Huge output: full suite, full build, whole-file read | Targeted or quiet command                                                 |
+| Long or repeated identical command                   | Cache it or narrow it                                                     |
+| User corrected the agent, more than once             | A type, lint, or test that fails on it; else a rule in agent instructions |
+| Instruction present, agent still got it wrong        | Enforce it with a check and drop the text; else rewrite or remove it      |
+| Turns with the highest token use                     | Find the cause; fix it in the matching topic                              |
 
-Add an instruction only when it would have prevented waste seen in more than one session.
+Add an instruction or check only when it would have prevented waste seen in more than one session. Watch each new check fail on the past mistake once.
 
 ## Fix
 
