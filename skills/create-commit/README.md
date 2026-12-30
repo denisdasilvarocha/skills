@@ -28,7 +28,7 @@ docs: describe token expiry
 Files that look like secrets, such as `.env` or `*.pem`, stay uncommitted and are named in the report.
 
 > [!WARNING]
-> It commits every change, untracked files included, and pushes without asking, also on `main`.
+> It commits every change, untracked files included, and pushes without asking, also on `main`. While preparing a pull request, it commits only what belongs to the PR and leaves the push to that workflow.
 
 ## More
 

@@ -7,6 +7,8 @@ description: Use before the first `git commit` or `git push`.
 
 Commit every change (staged, unstaged, untracked) as small, focused commits, then push. Don't ask to approve the plan.
 
+Preparing or updating a pull request: commit only the changes that belong to it, name the rest in the report, and skip [Push](#push). The PR workflow decides when and how to push.
+
 ## Group
 
 - Inspect `git status --porcelain` and `git diff HEAD`.
