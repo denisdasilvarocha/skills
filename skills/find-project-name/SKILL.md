@@ -9,15 +9,16 @@ Recommend names from the user's description of what they are building. No descri
 
 ## Style
 
-One lowercase word, usually 3-7 letters and 1-2 syllables, easy to say and type. It hints at what the project does or how using it feels:
+One lowercase word, usually 3-12 letters and 1-2 syllables, easy to say and type. It hints at what the project does or how using it feels:
 
-| Source | Name | Project |
-| --- | --- | --- |
-| Sound | `ding` | Toast notification library |
+| Source           | Name    | Project                                                   |
+| ---------------- | ------- | --------------------------------------------------------- |
+| Sound            | `ding`  | Toast notification library                                |
 | Clipped spelling | `tinkr` | Lua framework for World of Warcraft rotations and scripts |
-| Action | `snag` | Screenshot tool |
-| Object | `crumb` | Request tracing library |
-| Effect | `hush` | CLI that mutes noisy logs |
+| Action           | `snag`  | Screenshot tool                                           |
+| Object           | `crumb` | Request tracing library                                   |
+| Animal           | `mole`  | System cleaner that digs through your files for junk      |
+| Effect           | `hush`  | CLI that mutes noisy logs                                 |
 
 ```text
 Bad: NotifyHub, toast-kit, toastify, notifly, LuaForge
