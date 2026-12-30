@@ -7,9 +7,6 @@ const Frontmatter = z.object({
   name: z.string(),
   description: z.string(),
   "opencode-model": z.string().optional(),
-  permissions: z
-    .array(z.object({ action: z.string(), resource: z.string(), effect: z.enum(["allow", "deny", "ask"]) }))
-    .default([]),
 })
 
 export type AgentDefinition = z.infer<typeof Frontmatter> & { system: string }

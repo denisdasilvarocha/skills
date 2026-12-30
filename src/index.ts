@@ -24,13 +24,12 @@ export default Plugin.define({
     })
 
     await ctx.agent.transform((editor) => {
-      for (const { name, description, system, permissions, "opencode-model": model } of agents) {
+      for (const { name, description, system, "opencode-model": model } of agents) {
         editor.update(name, (agent) => {
           agent.description = description
           agent.mode = "subagent"
           agent.system = system
           if (model) agent.model ??= Model.Ref.parse(model)
-          agent.permissions.push(...permissions)
         })
       }
 

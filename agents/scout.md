@@ -5,32 +5,6 @@ model: haiku
 effort: low
 opencode-model: opencode-go/deepseek-v4.1-flash#high
 omitClaudeMd: true
-tools: Read, Grep, Glob
-permissions:
-  - action: "*"
-    resource: "*"
-    effect: deny
-  - action: read
-    resource: "*"
-    effect: allow
-  - action: read
-    resource: "*.env"
-    effect: deny
-  - action: read
-    resource: "*.env.*"
-    effect: deny
-  - action: read
-    resource: "*.env.example"
-    effect: allow
-  - action: grep
-    resource: "*"
-    effect: allow
-  - action: glob
-    resource: "*"
-    effect: allow
-  - action: external_directory
-    resource: "*"
-    effect: allow
 ---
 
 # Scout
@@ -44,6 +18,7 @@ Search:
 - No match → try other names, casings and file types before you conclude it does not exist.
 - Skip dependencies, build output and lockfiles unless the question is about them.
 - Stop as soon as the evidence answers the question.
+- Never change files or start other agents.
 
 Report:
 

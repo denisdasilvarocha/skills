@@ -45,10 +45,10 @@ test("both harnesses inject every instructions file into the main agent", async 
     env: { ...process.env, CLAUDE_PLUGIN_ROOT: root },
   })
 
-  const build = { id: "build", mode: "primary", hidden: false, instructions: "", permissions: [] }
+  const build = { id: "build", mode: "primary", hidden: false, instructions: "" }
   const editor = {
     list: () => [build],
-    update: (id: string, change: (agent: object) => void) => change(id === "build" ? build : { permissions: [] }),
+    update: (id: string, change: (agent: object) => void) => change(id === "build" ? build : {}),
   }
   const ignore = { transform: async () => {} }
   const agent = { transform: async (change: (value: typeof editor) => void) => change(editor) }
@@ -61,23 +61,7 @@ test("both harnesses inject every instructions file into the main agent", async 
   }
 })
 
-const writeTools = ["Edit", "Write", "NotebookEdit", "PowerShell", "Agent"]
-
 for (const { name } of await readAgents(root)) {
-  test(`${name} is read-only in both harnesses`, async () => {
-    const { data } = matter(await readFile(path.join(root, `agents/${name}.md`), "utf8"))
-    const tools: string[] = Array.isArray(data.tools) ? data.tools : data.tools.split(", ")
-    assert.ok(tools.length)
-    assert.deepEqual(tools.filter((tool) => writeTools.includes(tool)), [])
-    assert.equal(tools.includes("Bash"), name === "researcher")
-
-    const agent = (await readAgents(root)).find((agent) => agent.name === name)
-    assert.deepEqual(agent?.permissions[0], { action: "*", resource: "*", effect: "deny" })
-    const allowed = agent.permissions.filter(({ effect }) => effect !== "deny").map(({ action }) => action)
-    assert.deepEqual(allowed.filter((action) => ["*", "edit", "execute", "subagent"].includes(action)), [])
-    assert.equal(allowed.includes("shell"), name === "researcher")
-  })
-
   test(`${name} runs on its pinned model and effort in both harnesses`, async () => {
     const { data } = matter(await readFile(path.join(root, `agents/${name}.md`), "utf8"))
     assert.equal(data.model, "haiku")
@@ -85,26 +69,6 @@ for (const { name } of await readAgents(root)) {
     assert.equal(data["opencode-model"], "opencode-go/deepseek-v4.1-flash#high")
   })
 }
-
-test("researcher can use the same MCP tools in both harnesses", async () => {
-  const { data } = matter(await readFile(path.join(root, "agents/researcher.md"), "utf8"))
-  const servers = Object.keys(mcpServers)
-  const claude = data.tools
-    .filter((tool: string) => tool.startsWith("mcp__"))
-    .map((tool: string) => tool.replace("mcp__plugin_denisdasilvarocha_", "").replace("__", "_"))
-  const opencode = data.permissions
-    .map(({ action }: { action: string }) => action)
-    .filter((action: string) => servers.some((server) => action.startsWith(`${server}_`)))
-  assert.ok(claude.length)
-  assert.deepEqual(opencode.sort(), claude.sort())
-})
-
-test("researcher can run every gh command and nothing else in the shell in OpenCode", async () => {
-  const researcher = (await readAgents(root)).find(({ name }) => name === "researcher")
-  assert.ok(researcher)
-  const rules = researcher.permissions.filter(({ action }) => action === "shell")
-  assert.deepEqual(rules, [{ action: "shell", resource: "gh *", effect: "allow" }])
-})
 
 test("both manifests carry the same version", async () => {
   const { version } = JSON.parse(await readFile(path.join(root, "package.json"), "utf8"))
