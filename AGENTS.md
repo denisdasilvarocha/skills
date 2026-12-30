@@ -43,4 +43,6 @@ One plugin for two harnesses, Claude Code and OpenCode v2. Most mistakes here co
 
 ## Release
 
-Set the same `version` in `.claude-plugin/plugin.json` and `package.json`, then commit as `chore: release X.Y.Z`. Claude Code users get updates only when the version changes.
+Every time you commit changes, bump the patch version once, without asking: `0.5.0` → `0.5.1`. Bump minor or major only when the user asks.
+
+Commit the changes first. Then set the same `version` in `.claude-plugin/plugin.json` and `package.json`, commit as `chore: release X.Y.Z`, and push everything together. Claude Code users get updates only when the version changes.
