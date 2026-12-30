@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
     <source media="(prefers-reduced-motion: reduce)" srcset=".github/assets/banner-still.webp">
-    <img alt="Skills, next to a grid of 14 cells that light up one by one with each skill's name" src=".github/assets/banner.webp" width="100%">
+    <img alt="Skills, next to a grid whose cells light up one by one with each skill's name" src=".github/assets/banner.webp" width="100%">
   </picture>
 </p>
 
