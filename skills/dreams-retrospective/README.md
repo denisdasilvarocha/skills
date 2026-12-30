@@ -4,19 +4,20 @@ Find what past sessions show about this plugin and your global `AGENTS.md` or `C
 
 ## Usage
 
-The agent loads it by itself when you ask to improve the plugin from past sessions. Start it from a clone of this repository. To start it yourself:
+Runs only when you invoke it. Start it from a clone of this repository:
 
 ```text
 /dreams-retrospective
 ```
 
-It covers the last 30 days of Claude Code and OpenCode sessions, whichever of the two you run it in. Claude Code deletes transcripts after 30 days by default.
+It covers the last 30 days of Claude Code and OpenCode sessions from all your projects, whichever of the two you run it in and wherever you start it. To limit it to one project, name that project. Claude Code deletes transcripts after 30 days by default.
 
 ## Examples
 
 ```text
 /dreams-retrospective
 /dreams-retrospective last 7 days, only the researcher agent
+/dreams-retrospective only sessions from ~/code/shop
 /dreams-retrospective only cut tokens that load in every session
 /dreams-retrospective were skills and agents used when they should be?
 /dreams-retrospective security audit of the plugin
