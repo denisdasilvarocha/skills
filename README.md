@@ -44,7 +44,6 @@ These run only when you invoke them:
 | Skill                                                           | What it does                    | How                                                                            |
 | --------------------------------------------------------------- | ------------------------------- | ------------------------------------------------------------------------------ |
 | [`create-agents-md`](skills/create-agents-md/README.md)         | Writes or trims `AGENTS.md`     | Keeps only what an agent would otherwise get wrong                             |
-| [`dreams-retrospective`](skills/dreams-retrospective/README.md) | Improves this plugin            | Finds repeated mistakes in sessions from all projects, fixes the ones you pick |
 | [`improve-instructions`](skills/improve-instructions/README.md) | Writes or shortens a prompt     | Lists every rule first, then checks that none got lost                         |
 | [`interview`](skills/interview/README.md)                       | Turns an idea into a clear plan | Asks questions until nothing is open, then writes the spec or builds it        |
 | [`maintain-project`](skills/maintain-project/README.md)         | Cleans up a project             | Finds dead code, old dependencies and stale docs, then fixes and tests them    |
