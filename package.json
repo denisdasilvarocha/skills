@@ -2,12 +2,11 @@
   "name": "dreams",
   "version": "0.5.4",
   "private": true,
-  "description": "Skills, agents and MCP servers for Claude Code and OpenCode",
+  "description": "Skills and MCP servers for Claude Code and OpenCode",
   "keywords": [
     "claude-code",
     "opencode",
     "agent-skills",
-    "subagents",
     "mcp"
   ],
   "homepage": "https://github.com/denisdasilvarocha/skills#readme",
@@ -22,7 +21,6 @@
     ".": "./src/index.ts"
   },
   "files": [
-    "agents",
     "instructions",
     "skills",
     "src"

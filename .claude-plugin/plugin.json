@@ -1,7 +1,7 @@
 {
   "name": "denisdasilvarocha",
   "version": "0.5.4",
-  "description": "Skills, agents and MCP servers for Claude Code and OpenCode",
+  "description": "Skills and MCP servers for Claude Code and OpenCode",
   "author": {
     "name": "Denis Da Silva Rocha",
     "url": "https://github.com/denisdasilvarocha"
@@ -13,7 +13,6 @@
     "claude-code",
     "opencode",
     "agent-skills",
-    "subagents",
     "mcp"
   ],
   "mcpServers": {

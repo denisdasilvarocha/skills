@@ -53,7 +53,7 @@ To start one yourself, type `/create-commit` in Claude Code or `@create-commit` 
 ## Plugins
 
 > [!WARNING]
-> The plugins are heavily personalized and won't really work for other people. They add my own agents, models, response style and MCP servers. Install the skills instead.
+> The plugins are heavily personalized and won't really work for other people. They add my own response style and MCP servers. Install the skills instead.
 
 **Claude Code**
 

@@ -1,6 +1,6 @@
 {
   "name": "dreams",
-  "description": "Skills, agents and MCP servers for Claude Code and OpenCode",
+  "description": "Skills and MCP servers for Claude Code and OpenCode",
   "owner": {
     "name": "Denis Da Silva Rocha",
     "url": "https://github.com/denisdasilvarocha"
@@ -9,7 +9,7 @@
     {
       "name": "denisdasilvarocha",
       "source": ".",
-      "description": "Skills, agents and MCP servers for Claude Code and OpenCode"
+      "description": "Skills and MCP servers for Claude Code and OpenCode"
     }
   ]
 }

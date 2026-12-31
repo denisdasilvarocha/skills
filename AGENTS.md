@@ -12,16 +12,13 @@ One plugin for two harnesses, Claude Code and OpenCode v2. Most mistakes here co
 
 ## How each harness loads files
 
-- Claude Code reads `skills/`, `agents/`, `.claude-plugin/plugin.json` and `hooks/hooks.json` directly. It never runs `src/`.
+- Claude Code reads `skills/`, `.claude-plugin/plugin.json` and `hooks/hooks.json` directly. It never runs `src/`.
 - OpenCode runs `src/index.ts`, which registers everything through the plugin API. It ignores `plugin.json` and `hooks/`.
-- `instructions/delegation.md` and `instructions/adhd.md` are injected into every main agent: by the `SessionStart` hook in Claude Code, by `src/index.ts` in OpenCode.
+- `instructions/adhd.md` is injected into every main agent: by the `SessionStart` hook in Claude Code, by `src/index.ts` in OpenCode.
 
 ## Keep in sync
 
 - **MCP servers**: `.claude-plugin/plugin.json` and `src/mcp-servers.ts`. Do not add a root `.mcp.json`: Claude Code would also load it as this repo's project config.
-- **Agent access**: the agents have no `tools` or `permissions`, on purpose: narrow rules kept blocking harmless calls. Do not add them back. Only the prompts keep both agents to reading.
-- **Agent models**: `model` and `effort` for Claude Code, `opencode-model` (`provider/model#effort`) for OpenCode. Tests pin the values.
-- **New agents**: the tests require every agent to run on the pinned model.
 - **README**: it covers the skills; the plugins get only a short warning and the install commands. Its tables say what each skill does and how, in a few simple words. Update them when you change a skill. The banner lists every skill too: edit `SKILLS` in `.github/banner/index.html`, then render it with `hyperframes render --format png-sequence -f 25 -o <frames>` and `img2webp -loop 0 -lossless -min_size -d 40 <frames>/*.png -o .github/assets/banner.webp`.
 - **Skill READMEs**: every skill has a short `README.md` for users, with usage and examples. Update it when the skill's behavior changes. Do not link it from `SKILL.md`.
 

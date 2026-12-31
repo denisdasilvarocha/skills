@@ -3,8 +3,6 @@ import { execFileSync } from "node:child_process"
 import { readdir, readFile } from "node:fs/promises"
 import path from "node:path"
 import { test } from "node:test"
-import matter from "gray-matter"
-import { readAgents } from "../src/agents.ts"
 import plugin from "../src/index.ts"
 import { mcpServers } from "../src/mcp-servers.ts"
 import { readSkills } from "../src/skills.ts"
@@ -60,15 +58,6 @@ test("both harnesses inject every instructions file into the main agent", async 
     assert.ok(build.instructions.includes(content), `OpenCode misses ${file}`)
   }
 })
-
-for (const { name } of await readAgents(root)) {
-  test(`${name} runs on its pinned model and effort in both harnesses`, async () => {
-    const { data } = matter(await readFile(path.join(root, `agents/${name}.md`), "utf8"))
-    assert.equal(data.model, "haiku")
-    assert.equal(data.effort, "low")
-    assert.equal(data["opencode-model"], "opencode-go/deepseek-v4.1-flash#high")
-  })
-}
 
 test("both manifests carry the same version", async () => {
   const { version } = JSON.parse(await readFile(path.join(root, "package.json"), "utf8"))
