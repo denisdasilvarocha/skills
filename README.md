@@ -46,7 +46,6 @@ These run only when you invoke them:
 | [`create-agents-md`](skills/create-agents-md/README.md)         | Writes or trims `AGENTS.md`     | Keeps only what an agent would otherwise get wrong                             |
 | [`improve-instructions`](skills/improve-instructions/README.md) | Writes or shortens a prompt     | Lists every rule first, then checks that none got lost                         |
 | [`interview`](skills/interview/README.md)                       | Turns an idea into a clear plan | Asks questions until nothing is open, then writes the spec or builds it        |
-| [`maintain-project`](skills/maintain-project/README.md)         | Cleans up a project             | Finds dead code, old dependencies and stale docs, then fixes and tests them    |
 | [`scaffold-project`](skills/scaffold-project/README.md)         | Starts a new project            | Runs the official generator, then adds a real example, tests and strict checks |
 
 To start one yourself, type `/create-commit` in Claude Code or `@create-commit` in OpenCode. In other agents, ask for the skill by name.
