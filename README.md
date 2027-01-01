@@ -30,6 +30,7 @@ The agent loads these itself when a task matches:
 | Skill                                                     | What it does                                 | How                                                                             |
 | --------------------------------------------------------- | -------------------------------------------- | ------------------------------------------------------------------------------- |
 | [`create-branch`](skills/create-branch/README.md)         | Keeps new work off `main`                    | Asks first, then creates a branch like `fix/42-header-overlap`                  |
+| [`create-ci`](skills/create-ci/README.md)                 | Creates or improves GitHub Actions CI        | Runs your real checks, cuts wasted minutes, keeps required checks working       |
 | [`create-commit`](skills/create-commit/README.md)         | Commits and pushes your changes              | Splits them into one small commit per change and leaves out secrets             |
 | [`create-pr`](skills/create-pr/README.md)                 | Opens a pull request that is easy to review  | Cleans up the branch, runs the checks, writes the description, fixes failing CI |
 | [`create-readme`](skills/create-readme/README.md)         | Writes or improves a README                  | Reads the project, puts examples first, tests the commands and links            |
